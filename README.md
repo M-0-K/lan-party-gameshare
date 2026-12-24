@@ -1,0 +1,48 @@
+# LANPARTY
+
+Spieleseite für die LAN-Party: stöbern, herunterladen, einrichten, abstimmen.
+
+| Wo | Was geht |
+|---|---|
+| LAN-Server (`Server_starten.cmd`) | alles |
+| USB-Stick (`LANPARTY.html` doppelklicken) | alles außer Likes und Abstimmung |
+| GitLab Pages, Vorab-Paket | ansehen, Anleitungen, Links zu Originalseiten |
+
+## Einrichten
+
+1. Repo klonen oder den Inhalt in den vorhandenen LANPARTY-Ordner legen.
+2. `lanparty.exe` aus dem CI-Job `windows-exe` in den Ordner legen oder selbst bauen:
+   `cd quelle`, dann `go build -o ..\lanparty.exe .`
+3. `Fehlende_Dateien_laden.cmd` starten, solange Internet da ist. Holt die Utilities.
+4. `Server_starten.cmd` starten.
+
+Optional `einstellungen.beispiel.json` als `einstellungen.json` kopieren: Titel, Port, Stimmen pro
+Person und `admin_pin`. Runden beenden darf der Server-PC immer, andere Geräte nur mit PIN.
+
+## Neues Spiel
+
+1. Spiel nach `Spiele\<Name>\` legen. Bei Kaufspielen bleibt der Ordner bis auf `_info` leer.
+2. `Spiele\_Vorlage\_info` hineinkopieren und `info.json` ausfüllen. Unbenutzte Felder löschen.
+3. Bilder nach `_info\` legen: `cover.jpg` wird das Titelbild, alle anderen werden Screenshots.
+4. `Aktualisieren.cmd` starten. Fehler nennt das Programm mit Spiel und Zeile.
+5. `info.json` und Bilder committen, dann erscheint das Spiel auch online.
+
+Wichtige Felder:
+
+- `bezug`: `gratis` oder `kauf`. Kaufspiele werden nie gepackt oder angeboten.
+- `packen`: `true` baut aus dem Spielordner eine ZIP.
+- `installation`: `keine`, `setup` oder `steam`
+- `status`: `getestet`, `startet` oder `ungetestet`
+- `downloads`, `patches`: `datei` liegt in `_info\dateien\`. Mit `url` lädt das Programm sie selbst.
+- `braucht`: Ordnernamen aus `Utilities`
+
+Utilities funktionieren genauso, nur im Ordner `Utilities`.
+
+## Was öffentlich ist
+
+Der Server gibt nur die Website, Bilder, `_info\dateien` und `Downloads\*.zip` heraus.
+Die `.gitignore` lässt nur Website, Infos, Bilder und Quelltext ins Repo.
+
+## Befehle
+
+`lanparty.exe` kennt `start`, `bauen`, `laden`, `stick E:\`, `vorab` und `seite <ordner>`.
