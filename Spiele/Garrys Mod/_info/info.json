@@ -1,0 +1,45 @@
+{
+  "name": "Garry's Mod",
+  "kurz": "Sandkasten mit Physik und Dutzenden Spielmodi, von Verstecken bis Verräter suchen.",
+  "beschreibung": "Eigentlich ein Baukasten, auf LAN-Partys aber vor allem wegen der Spielmodi beliebt: Trouble in Terrorist Town, Prop Hunt und viele mehr.\n\nWichtig: Modi und Karten kommen aus dem Steam Workshop. Ohne Internet geht nur, was alle vorher geladen haben.",
+  "genre": [
+    "Sandbox",
+    "Partyspiel"
+  ],
+  "modus": [
+    "Koop",
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 32
+  },
+  "runde": "5 bis 15 Minuten",
+  "jahr": 2006,
+  "bezug": "kauf",
+  "plattform": "Steam",
+  "installation": "steam",
+  "status": "ungetestet",
+  "groesse_mb": 5120,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/app/4000/"
+    }
+  ],
+  "zuhause": [
+    "Bei Steam kaufen, installieren und einmal starten.",
+    "Die abgesprochenen Modi und Karten im Workshop abonnieren und warten, bis alles geladen ist.",
+    "Steam in den Offlinemodus setzen und ohne Internet testen."
+  ],
+  "hosten": [
+    "Start New Game, rechts die Spielerzahl wählen und Local Server anhaken.",
+    "Modus unten rechts einstellen, dann die Karte starten."
+  ],
+  "beitreten": [
+    "Find Multiplayer Game öffnen und unter Local Network suchen.",
+    "Alternativ in der Konsole `connect IP-Adresse` eingeben."
+  ],
+  "ports": "UDP 27015"
+}

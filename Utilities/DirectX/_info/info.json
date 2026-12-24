@@ -1,0 +1,21 @@
+{
+  "name": "DirectX (Juni 2010)",
+  "kurz": "Fehlende Dateien wie d3dx9_43.dll. Brauchen viele Spiele von etwa 2004 bis 2012, auch unter Windows 11.",
+  "bezug": "gratis",
+  "genre": [
+    "Laufzeit"
+  ],
+  "downloads": [
+    {
+      "titel": "DirectX End-User Runtimes",
+      "datei": "directx_Jun2010_redist.exe",
+      "url": "https://download.microsoft.com/download/8/4/A/84A35BF1-DAFE-4AE8-82AF-AD2AE20B6B14/directx_Jun2010_redist.exe",
+      "hinweis": "braucht kein Internet"
+    }
+  ],
+  "einrichtung": [
+    "Datei starten und einen leeren Ordner zum Entpacken wählen, zum Beispiel `C:\\dx`.",
+    "In diesem Ordner `DXSETUP.exe` starten und durchklicken.",
+    "Den Ordner danach löschen."
+  ]
+}

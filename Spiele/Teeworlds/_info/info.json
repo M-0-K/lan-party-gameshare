@@ -1,0 +1,42 @@
+{
+  "name": "Teeworlds",
+  "kurz": "Knuffige 2D-Ballerei mit Greifhaken. In einer Minute verstanden, den ganzen Abend gespielt.",
+  "beschreibung": "Runde Knubbelwesen schwingen sich am Greifhaken durch 2D-Karten und beschießen sich mit Schrotflinte, Granatwerfer und Laser.\n\nPerfekt zum Aufwärmen oder für zwischendurch: winzig, läuft auf jedem Laptop und braucht keine Erklärung. In großer Runde macht Capture the Flag am meisten Spaß.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 16
+  },
+  "runde": "5 bis 10 Minuten",
+  "jahr": 2007,
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "startet",
+  "packen": true,
+  "einrichtung": [
+    "ZIP herunterladen und entpacken, nicht direkt aus der ZIP starten.",
+    "`teeworlds.exe` starten.",
+    "Unter Settings einen Namen eintragen."
+  ],
+  "hosten": [
+    "`LAN-Server_starten.cmd` im Spielordner starten.",
+    "Fragt die Firewall: private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Play anklicken, dann den Reiter LAN.",
+    "Server auswählen und Connect. Taucht er nicht auf, die IP des Servers von Hand eintragen."
+  ],
+  "ports": "UDP 8303",
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://www.teeworlds.com/"
+    }
+  ]
+}

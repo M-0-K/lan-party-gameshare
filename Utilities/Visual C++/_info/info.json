@@ -1,0 +1,24 @@
+{
+  "name": "Visual C++ Laufzeit",
+  "kurz": "Hilft bei Meldungen wie „VCRUNTIME140.dll fehlt“.",
+  "bezug": "gratis",
+  "genre": [
+    "Laufzeit"
+  ],
+  "downloads": [
+    {
+      "titel": "2015 bis 2022, 64 Bit",
+      "datei": "vc_redist.x64.exe",
+      "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+    },
+    {
+      "titel": "2015 bis 2022, 32 Bit",
+      "datei": "vc_redist.x86.exe",
+      "url": "https://aka.ms/vs/17/release/vc_redist.x86.exe"
+    }
+  ],
+  "einrichtung": [
+    "Beide Dateien nacheinander installieren, auch auf 64-Bit-Windows. Ältere Spiele nutzen die 32-Bit-Fassung.",
+    "Neu starten, wenn Windows danach fragt."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "DirectPlay",
+  "kurz": "Alte Netzwerktechnik von Windows. Ältere Spiele wie Stronghold brauchen sie für den Mehrspieler.",
+  "bezug": "gratis",
+  "genre": [
+    "Windows-Funktion"
+  ],
+  "downloads": [
+    {
+      "titel": "DirectPlay einschalten",
+      "datei": "DirectPlay_einschalten.cmd",
+      "hinweis": "schaltet nur eine Windows-Funktion ein"
+    }
+  ],
+  "zuhause": [
+    "Am besten schon zu Hause einschalten, falls Windows dafür Dateien nachladen will."
+  ],
+  "einrichtung": [
+    "Datei herunterladen und doppelklicken.",
+    "In der Windows-Abfrage „Ja“ klicken.",
+    "Warten, bis „Fertig“ erscheint.",
+    "Von Hand geht es auch: „Windows-Features aktivieren oder deaktivieren“, dann Legacykomponenten, DirectPlay."
+  ]
+}

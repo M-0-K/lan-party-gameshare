@@ -1,0 +1,30 @@
+{
+  "name": ".NET Framework 3.5",
+  "kurz": "Für ältere Programme und Server-Tools. Windows lädt es sonst aus dem Internet nach.",
+  "bezug": "gratis",
+  "genre": [
+    "Laufzeit",
+    "Windows-Funktion"
+  ],
+  "downloads": [
+    {
+      "titel": "Offline-Paket für Windows 11",
+      "datei": "NET35_Windows11.zip",
+      "hinweis": "muss zur Windows-Version passen"
+    }
+  ],
+  "zuhause": [
+    "Unter „Windows-Features aktivieren oder deaktivieren“ den Punkt .NET Framework 3.5 anhaken. Zu Hause mit Internet ist das am einfachsten."
+  ],
+  "einrichtung": [
+    "ZIP nach `C:\\net35` entpacken, sodass die CAB-Datei direkt in diesem Ordner liegt.",
+    "Eingabeaufforderung als Administrator öffnen.",
+    "`dism /online /enable-feature /featurename:NetFx3 /all /limitaccess /source:C:\\net35` eingeben."
+  ],
+  "probleme": [
+    {
+      "problem": "Fehler 0x800f081f oder 0x800f0906",
+      "loesung": "Das Paket passt nicht zu deiner Windows-Version. Die passenden Dateien liegen auf dem Windows-Installationsmedium derselben Version unter `sources\\sxs`."
+    }
+  ]
+}

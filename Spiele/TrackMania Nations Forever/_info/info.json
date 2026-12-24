@@ -1,0 +1,41 @@
+{
+  "name": "TrackMania Nations Forever",
+  "kurz": "Arcade-Rennen auf irren Strecken. Jeder fährt gleichzeitig, keiner kann den anderen rammen.",
+  "beschreibung": "Loopings, Steilkurven, Sprünge: Es zählt nur die beste Zeit. Andere Autos fahren als Geister mit, darum gibt es keinen Frust durch Rempler.\n\nEine Strecke dauert keine Minute, ein Neustart nur einen Tastendruck. Ideal für viele Leute, die unterschiedlich gut sind.",
+  "genre": [
+    "Rennspiel"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 32
+  },
+  "runde": "5 Minuten pro Strecke",
+  "jahr": 2008,
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "startet",
+  "packen": true,
+  "einrichtung": [
+    "ZIP herunterladen und entpacken.",
+    "Spiel starten und ein Offline-Profil anlegen."
+  ],
+  "hosten": [
+    "Im Ordner `LAN-Server` die `LAN-Server_starten.cmd` starten.",
+    "Beim Fenster „Network check“ auf Ok klicken, sonst startet der Server nicht."
+  ],
+  "beitreten": [
+    "Im Hauptmenü das Spiel im lokalen Netzwerk wählen.",
+    "Server auswählen und beitreten."
+  ],
+  "ports": "TCP und UDP 2350, TCP 3450",
+  "probleme": [
+    {
+      "problem": "Der Bildschirm bleibt weiß",
+      "loesung": "Das ist der bekannte White Bug. In der ZIP ist der Fix schon drin. Bei einer eigenen Installation einfach die ZIP von hier nehmen."
+    }
+  ]
+}

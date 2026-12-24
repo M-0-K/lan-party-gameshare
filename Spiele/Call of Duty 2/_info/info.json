@@ -1,0 +1,67 @@
+{
+  "name": "Call of Duty 2",
+  "kurz": "Der Klassiker im Zweiten Weltkrieg: schnelle Gefechte, kleine Karten, kein Schnickschnack.",
+  "beschreibung": "Kein Leveln, keine Extras, nur Zielen und Zusammenspiel. Beliebt sind Team Deathmatch und Search & Destroy.\n\nLäuft auch auf alten Laptops flüssig und ist mit zwei vollen Teams am besten.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 64
+  },
+  "runde": "10 bis 20 Minuten",
+  "jahr": 2005,
+  "bezug": "kauf",
+  "plattform": "Steam oder CD",
+  "installation": "setup",
+  "status": "ungetestet",
+  "groesse_mb": 4096,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/app/2630/"
+    }
+  ],
+  "zuhause": [
+    "Spiel mit deinem eigenen Key installieren.",
+    "Steam-Fassung: einmal online starten, dann Steam in den Offlinemodus setzen und ohne Internet testen."
+  ],
+  "einrichtung": [
+    "Spiel installieren und einmal starten.",
+    "Den Mehrspielermodus einmal öffnen und den Namen eintragen."
+  ],
+  "patches": [
+    {
+      "titel": "Patch 1.3",
+      "version": "1.3",
+      "datei": "callofduty2patchv1_3.exe",
+      "schritte": [
+        "Nur für die CD-Fassung nötig.",
+        "Spiel beenden und den Patch in den vorhandenen Spielordner installieren.",
+        "Im Mehrspielermenü prüfen, ob alle dieselbe Version haben."
+      ]
+    }
+  ],
+  "hosten": [
+    "Multiplayer starten, dann Start New Server.",
+    "Bei Dedicated die Einstellung LAN wählen."
+  ],
+  "beitreten": [
+    "Multiplayer starten, dann Join Game und als Quelle Local wählen.",
+    "Alternativ in der Konsole `/connect IP-Adresse` eingeben."
+  ],
+  "ports": "UDP 28960",
+  "braucht": [
+    "DirectX"
+  ],
+  "probleme": [
+    {
+      "problem": "Server erscheint nicht in der Liste",
+      "loesung": "Meist sind es verschiedene Versionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ]
+}

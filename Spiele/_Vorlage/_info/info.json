@@ -1,0 +1,78 @@
+{
+  "name": "Name des Spiels",
+  "kurz": "Ein Satz, der Lust macht.",
+  "beschreibung": "Worum geht es?\n\nFür wen ist es was?",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Koop"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 16
+  },
+  "runde": "10 Minuten",
+  "jahr": 2005,
+  "bezug": "gratis",
+  "plattform": "",
+  "installation": "keine",
+  "status": "ungetestet",
+  "packen": false,
+  "groesse_mb": 0,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/"
+    }
+  ],
+  "downloads": [
+    {
+      "titel": "Setup",
+      "datei": "setup.exe",
+      "url": "",
+      "hinweis": ""
+    }
+  ],
+  "zuhause": [
+    "Schritt"
+  ],
+  "einrichtung": [
+    "Schritt"
+  ],
+  "patches": [
+    {
+      "titel": "Patch 1.1",
+      "version": "1.1",
+      "datei": "patch.exe",
+      "url": "",
+      "schritte": [
+        "Schritt"
+      ]
+    }
+  ],
+  "hosten": [
+    "Schritt"
+  ],
+  "beitreten": [
+    "Schritt"
+  ],
+  "ports": "UDP 1234",
+  "probleme": [
+    {
+      "problem": "Was passiert?",
+      "loesung": "Was hilft?"
+    }
+  ],
+  "braucht": [
+    "DirectX"
+  ],
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://"
+    }
+  ]
+}
