@@ -6,18 +6,23 @@ Spieleseite für die LAN-Party: stöbern, herunterladen, einrichten, abstimmen.
 |---|---|
 | LAN-Server (`Server_starten.cmd`) | alles |
 | USB-Stick (`LANPARTY.html` doppelklicken) | alles außer Likes und Abstimmung |
-| GitLab Pages, Vorab-Paket | ansehen, Anleitungen, Links zu Originalseiten |
+| GitHub Pages, Vorab-Paket | ansehen, Anleitungen, Links zu Originalseiten |
 
 ## Einrichten
 
 1. Repo klonen oder den Inhalt in den vorhandenen LANPARTY-Ordner legen.
-2. `lanparty.exe` aus dem CI-Job `windows-exe` in den Ordner legen oder selbst bauen:
+2. `lanparty.exe` aus GitHub Actions (Artefakt `windows-exe`) in den Ordner legen oder selbst bauen:
    `cd quelle`, dann `go build -o ..\lanparty.exe .`
 3. `Fehlende_Dateien_laden.cmd` starten, solange Internet da ist. Holt die Utilities.
 4. `Server_starten.cmd` starten.
 
 Optional `einstellungen.beispiel.json` als `einstellungen.json` kopieren: Titel, Port, Stimmen pro
 Person und `admin_pin`. Runden beenden darf der Server-PC immer, andere Geräte nur mit PIN.
+
+## Online-Seite
+
+Einmalig auf GitHub unter *Settings > Pages* als Quelle *GitHub Actions* wählen. Danach baut jeder
+Push auf `main` die Seite neu. Mit einem kostenlosen GitHub-Konto geht das nur in öffentlichen Repos.
 
 ## Neues Spiel
 

@@ -1,0 +1,56 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    env:
+      LANPARTY_ORDNER: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: quelle/go.mod
+          cache: false
+      - name: Prüfen und testen
+        working-directory: quelle
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          LANPARTY_ORDNER= go test ./...
+      - name: Windows-EXE
+        working-directory: quelle
+        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o ../lanparty.exe .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-exe
+          path: lanparty.exe
+      # Infoseite ohne Downloads, Likes und Abstimmung
+      - name: Infoseite
+        working-directory: quelle
+        run: go run . seite "$GITHUB_WORKSPACE/public"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  veroeffentlichen:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: bauen
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

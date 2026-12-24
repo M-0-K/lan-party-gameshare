@@ -379,7 +379,7 @@ func vorab(wurzel string) error {
 	return nil
 }
 
-// seite schreibt die reine Infoseite ohne Downloads, zum Beispiel für GitLab Pages.
+// seite schreibt die reine Infoseite ohne Downloads, zum Beispiel für GitHub Pages.
 func seite(wurzel, ziel string) error {
 	if l, err := os.ReadDir(ziel); err == nil && len(l) > 0 {
 		return fmt.Errorf("Zielordner %q ist nicht leer", ziel)
