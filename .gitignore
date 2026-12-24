@@ -1,0 +1,35 @@
+# Erst alles ignorieren, dann nur Website, Infos und Quelltext erlauben.
+# So landen Spiele, Setups, Keys und Aussortiertes nie im Repo.
+/*
+!/.gitignore
+!/.gitattributes
+!/.gitlab-ci.yml
+!/README.md
+!/LANPARTY.html
+!/*.cmd
+!/einstellungen.beispiel.json
+!/quelle/
+!/_Web/
+/_Web/spiele.js
+
+!/Spiele/
+/Spiele/*/*
+!/Spiele/*/_info/
+/Spiele/*/_info/*
+!/Spiele/*/_info/info.json
+!/Spiele/*/_info/*.jpg
+!/Spiele/*/_info/*.jpeg
+!/Spiele/*/_info/*.png
+!/Spiele/*/_info/*.webp
+
+!/Utilities/
+/Utilities/*/*
+!/Utilities/*/_info/
+/Utilities/*/_info/*
+!/Utilities/*/_info/info.json
+!/Utilities/*/_info/*.jpg
+!/Utilities/*/_info/*.png
+!/Utilities/*/_info/*.webp
+!/Utilities/DirectPlay/_info/dateien/
+/Utilities/DirectPlay/_info/dateien/*
+!/Utilities/DirectPlay/_info/dateien/DirectPlay_einschalten.cmd
