@@ -1,0 +1,161 @@
+package main
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func lege(t *testing.T, w, p, s string) {
+	t.Helper()
+	p = filepath.Join(w, p)
+	os.MkdirAll(filepath.Dir(p), 0o755)
+	if err := os.WriteFile(p, []byte(s), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func aufbau(t *testing.T) string {
+	w := t.TempDir()
+	lege(t, w, "LANPARTY.html", "seite")
+	lege(t, w, "_Web/app.js", "x")
+	lege(t, w, "einstellungen.json", `{"admin_pin":"4711","stimmen_pro_person":2}`)
+	lege(t, w, "Aussortiert/geheim.exe", "x")
+	for _, n := range []string{"A", "B", "C"} {
+		lege(t, w, "Spiele/"+n+"/_info/info.json", `{"name":"`+n+`","kurz":"k","bezug":"gratis","packen":true}`)
+		lege(t, w, "Spiele/"+n+"/spiel.exe", "MZ"+n)
+	}
+	lege(t, w, "Spiele/A/_info/bild.png", "png")
+	lege(t, w, "Spiele/A/_info/dateien/patch 1.exe", "patch")
+	lege(t, w, "Spiele/Kauf/_info/info.json", `{"name":"K","kurz":"k","bezug":"kauf"}`)
+	lege(t, w, "Spiele/Kauf/spiel.exe", "MZ")
+	lege(t, w, "Spiele/Kaputt/_info/info.json", "{\n\"name\":\"x\"\n\"kurz\":\"y\"}")
+	lege(t, w, "Spiele/Tipp/_info/info.json", `{"name":"x","bezug":"gratis","spiler":3}`)
+	return w
+}
+
+func TestFreigabe(t *testing.T) {
+	w := aufbau(t)
+	if err := bauen(w); err != nil {
+		t.Fatal(err)
+	}
+	s, err := neuerServer(w)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := s.handler()
+	for p, soll := range map[string]int{
+		"/": 200, "/_Web/app.js": 200, "/Downloads/A.zip": 200, "/Spiele/A/_info/bild.png": 200,
+		"/Spiele/A/_info/dateien/patch%201.exe": 200,
+		"/einstellungen.json":                   404, "/_Daten/pakete.json": 404, "/Aussortiert/geheim.exe": 404,
+		"/Spiele/A/spiel.exe": 404, "/Spiele/Kauf/spiel.exe": 404, "/Downloads/Kauf.zip": 404,
+		"/Spiele/A/_info/info.json": 404, "/Downloads/": 404, "/Spiele/": 404,
+		"/Downloads/..%5ceinstellungen.json": 404, "/_Web/..%2feinstellungen.json": 404, "/_Web/%2e%2e/einstellungen.json": 404,
+	} {
+		r := httptest.NewRecorder()
+		h.ServeHTTP(r, httptest.NewRequest("GET", p, nil))
+		if r.Code != soll && !(soll == 404 && r.Code/100 == 3) {
+			t.Errorf("%s: %d statt %d", p, r.Code, soll)
+		}
+	}
+	k, warn := leseKatalog(w)
+	if len(k.Spiele) != 4 {
+		t.Errorf("%d Spiele", len(k.Spiele))
+	}
+	a := strings.Join(warn, "\n")
+	if !strings.Contains(a, "Kaputt: info.json übersprungen: Tippfehler um Zeile 3") || !strings.Contains(a, `"spiler"`) {
+		t.Error(a)
+	}
+	// Teil-Download fortsetzen
+	q := httptest.NewRequest("GET", "/Downloads/A.zip", nil)
+	q.Header.Set("Range", "bytes=0-9")
+	r := httptest.NewRecorder()
+	h.ServeHTTP(r, q)
+	if r.Code != 206 || r.Body.Len() != 10 {
+		t.Error("Range", r.Code)
+	}
+}
+
+func TestStick(t *testing.T) {
+	w, z := aufbau(t), t.TempDir()
+	if err := stick(w, z); err != nil {
+		t.Fatal(err)
+	}
+	for p, soll := range map[string]bool{"LANPARTY.html": true, "Downloads/B.zip": true, "Spiele/A/_info/dateien/patch 1.exe": true,
+		"Spiele/Kauf/spiel.exe": false, "Spiele/A/spiel.exe": false, "einstellungen.json": false, "Aussortiert": false, "_Daten": false} {
+		if _, err := os.Stat(filepath.Join(z, "LANPARTY", p)); (err == nil) != soll {
+			t.Errorf("%s vorhanden=%v", p, err == nil)
+		}
+	}
+}
+
+func TestAbstimmung(t *testing.T) {
+	w := aufbau(t)
+	s, _ := neuerServer(w)
+	s.neuEinlesen(false)
+	h := s.handler()
+	ruf := func(ip, wer, was, body string) *httptest.ResponseRecorder {
+		q := httptest.NewRequest("POST", "/api/"+was, strings.NewReader(body))
+		q.Header.Set("Content-Type", "application/json")
+		q.RemoteAddr = ip + ":1"
+		q.AddCookie(&http.Cookie{Name: "lanparty", Value: strings.Repeat(wer, 32)})
+		r := httptest.NewRecorder()
+		h.ServeHTTP(r, q)
+		return r
+	}
+	ip := "192.168.178.20"
+	for _, x := range []struct {
+		wer, was, body string
+		soll           int
+	}{
+		{"a", "stimme", `{"id":"A","an":true}`, 200}, {"a", "stimme", `{"id":"A","an":true}`, 200},
+		{"a", "stimme", `{"id":"B","an":true}`, 200}, {"a", "stimme", `{"id":"C","an":true}`, 409},
+		{"b", "stimme", `{"id":"B","an":true}`, 200}, {"b", "stimme", `{"id":"Weg","an":true}`, 404},
+		{"b", "like", `{"id":"A","an":true}`, 200}, {"b", "like", `{"id":"A","an":true}`, 200},
+		{"b", "runde", `{"pin":"falsch"}`, 403},
+	} {
+		if r := ruf(ip, x.wer, x.was, x.body); r.Code != x.soll {
+			t.Errorf("%v: %d %s", x, r.Code, r.Body)
+		}
+	}
+	r := ruf(ip, "b", "runde", `{"pin":"4711"}`)
+	if !strings.Contains(r.Body.String(), `"spiel":"B","stimmen":2,"gelost":false`) || !strings.Contains(r.Body.String(), `"likes":{"A":1}`) {
+		t.Error(r.Body)
+	}
+	if n, _ := neuerServer(w); len(n.stand.Verlauf) != 1 || len(n.stand.Likes["A"]) != 1 {
+		t.Error("Stand überlebt Neustart nicht")
+	}
+	q := httptest.NewRequest("POST", "/api/like", strings.NewReader(`{"id":"A"}`))
+	q.Header.Set("Content-Type", "text/plain")
+	rr := httptest.NewRecorder()
+	h.ServeHTTP(rr, q)
+	if rr.Code != 405 {
+		t.Error("fremde Formulare", rr.Code)
+	}
+}
+
+func TestSeite(t *testing.T) {
+	w := aufbau(t)
+	if err := bauen(w); err != nil {
+		t.Fatal(err)
+	}
+	z := filepath.Join(w, "public")
+	if err := seite(w, z); err != nil {
+		t.Fatal(err)
+	}
+	for p, soll := range map[string]bool{"index.html": true, "_Web/spiele.js": true, "Spiele/A/_info/bild.png": true,
+		"Spiele/A/_info/dateien": false, "Downloads": false, "Spiele/A/spiel.exe": false, "einstellungen.json": false} {
+		if _, err := os.Stat(filepath.Join(z, p)); (err == nil) != soll {
+			t.Errorf("%s vorhanden=%v", p, err == nil)
+		}
+	}
+	if b, _ := os.ReadFile(filepath.Join(z, "_Web/modus.js")); !strings.Contains(string(b), "true") {
+		t.Error("Infoseite ist nicht im Vorab-Modus")
+	}
+	if seite(w, z) == nil {
+		t.Error("nicht leerer Zielordner wurde überschrieben")
+	}
+}
