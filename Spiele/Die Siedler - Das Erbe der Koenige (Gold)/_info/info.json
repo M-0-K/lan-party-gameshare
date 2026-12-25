@@ -31,7 +31,8 @@
     "Absprechen, welche Ausgabe alle nehmen. Gold-Ausgabe und History Edition sind verschiedene Versionen."
   ],
   "einrichtung": [
-    "Spiel installieren und einmal bis ins Hauptmenü starten."
+    "ZIP vom Server herunterladen und ganz entpacken.",
+    "Im Ordner `bin` die `settlershok.exe` starten. Nebelreich liegt unter `extra1\\bin`, Legenden unter `extra2\\bin`."
   ],
   "hosten": [
     "Mehrspieler, LAN, dann Spiel erstellen.",
@@ -54,6 +55,14 @@
     {
       "titel": "Mehrspieler-Hilfe der Community",
       "url": "https://dedk.de/wiki/doku.php?id=multiplayer:help"
+    }
+  ],
+  "fuer_besitzer": [
+    {
+      "titel": "Komplettes Spiel",
+      "datei": "Die Siedler - Das Erbe der Koenige.zip",
+      "quelle": "Spiele/Die Siedler - Das Erbe der Koenige (Gold)",
+      "hinweis": "ZIP, danach entpacken"
     }
   ]
 }

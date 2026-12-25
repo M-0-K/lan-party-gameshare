@@ -26,6 +26,8 @@
     "SA-MP-Client installieren. Er braucht die Spielversion 1.0, neuere Steam-Fassungen passen ohne Anpassung nicht."
   ],
   "einrichtung": [
+    "ZIP vom Server herunterladen und ganz entpacken.",
+    "Das Setup starten und installieren.",
     "`gta_sa.exe` starten, Auflösung wählen und prüfen, ob das Spiel läuft.",
     "Danach `samp.exe` starten und oben den Namen eintragen."
   ],
@@ -51,6 +53,14 @@
     {
       "titel": "open.mp, Nachfolger von SA-MP",
       "url": "https://github.com/openmultiplayer/launcher/releases"
+    }
+  ],
+  "fuer_besitzer": [
+    {
+      "titel": "Installationsdateien",
+      "datei": "GTA San Andreas.zip",
+      "quelle": "Setups/GTA San Andreas",
+      "hinweis": "ZIP, danach entpacken"
     }
   ]
 }

@@ -31,9 +31,10 @@
     "Steam-Fassung: einmal online starten, dann Steam in den Offlinemodus setzen und ohne Internet testen."
   ],
   "einrichtung": [
-    "Spiel installieren.",
-    "CD-Fassung: beide Patches der Reihe nach installieren.",
-    "Mehrspieler einmal starten und Namen eintragen."
+    "ZIP vom Server herunterladen und ganz entpacken.",
+    "`setup.exe` starten und mit deinem eigenen Key installieren.",
+    "Aus dem Ordner `Patches` erst 1.6, dann 1.7 installieren.",
+    "Einmal starten und den Namen eintragen."
   ],
   "patches": [
     {
@@ -72,6 +73,14 @@
     {
       "problem": "Server erscheint nicht in der Liste",
       "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ],
+  "fuer_besitzer": [
+    {
+      "titel": "Installationsdateien",
+      "datei": "Call of Duty 4 - Modern Warfare.zip",
+      "quelle": "Setups/Call of Duty 4 - Modern Warfare",
+      "hinweis": "ZIP, danach entpacken"
     }
   ]
 }

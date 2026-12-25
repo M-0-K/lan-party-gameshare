@@ -28,6 +28,15 @@
     "Bei GOG kaufen und den Offline-Installer laden. Er braucht keine Anmeldung."
   ],
   "einrichtung": [
-    "Installieren und starten."
+    "ZIP vom Server herunterladen und ganz entpacken.",
+    "`Human Resource Machine.exe` starten."
+  ],
+  "fuer_besitzer": [
+    {
+      "titel": "Komplettes Spiel (GOG)",
+      "datei": "Human Resource Machine.zip",
+      "quelle": "Spiele/Human Resource Machine",
+      "hinweis": "ZIP, danach entpacken"
+    }
   ]
 }

@@ -34,6 +34,7 @@
     "Vor dem Kauf: Die neue Definitive Edition hat laut Spielern keinen LAN-Modus."
   ],
   "einrichtung": [
+    "ZIP vom Server herunterladen und ganz entpacken.",
     "DirectPlay einschalten, einmal pro PC.",
     "Spiel starten: Crusader, Extreme oder den ersten Teil."
   ],
@@ -51,6 +52,14 @@
     {
       "problem": "Absturz beim Öffnen des Mehrspielers",
       "loesung": "Dann fehlt DirectPlay. Unter Utilities herunterladen und einschalten."
+    }
+  ],
+  "fuer_besitzer": [
+    {
+      "titel": "Komplettes Spiel (GOG)",
+      "datei": "Stronghold Crusader HD.zip",
+      "quelle": "Spiele/Stronghold Crusader HD",
+      "hinweis": "ZIP, danach entpacken"
     }
   ]
 }

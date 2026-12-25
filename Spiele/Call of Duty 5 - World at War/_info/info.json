@@ -32,9 +32,10 @@
     "Steam-Fassung: einmal online starten, dann Steam in den Offlinemodus setzen und ohne Internet testen."
   ],
   "einrichtung": [
-    "Spiel installieren.",
-    "CD-Fassung: alle Patches der Reihe nach installieren.",
-    "Einmal starten und Namen eintragen."
+    "ZIP vom Server herunterladen und ganz entpacken.",
+    "`setup.exe` starten und mit deinem eigenen Key installieren.",
+    "Die Patches im Ordner `Patches` in der nummerierten Reihenfolge installieren.",
+    "Einmal starten und den Namen eintragen."
   ],
   "patches": [
     {
@@ -67,6 +68,17 @@
     {
       "problem": "Server erscheint nicht in der Liste",
       "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ],
+  "fuer_besitzer": [
+    {
+      "titel": "Installationsdateien",
+      "datei": "Call of Duty 5 - World at War.zip",
+      "quelle": "Setups/Call of Duty 5 - World at War",
+      "hinweis": "ZIP, danach entpacken",
+      "ohne": [
+        "Call.of.Duty.5.Uncut.Patch"
+      ]
     }
   ]
 }
