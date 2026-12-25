@@ -79,5 +79,17 @@
       "quelle": "Setups/Call of Duty 2",
       "hinweis": "ZIP, danach entpacken"
     }
-  ]
+  ],
+  "key": {
+    "finden": [
+      "CD-Fassung: Rückseite des Handbuchs oder Hülle.",
+      "Noch installiert: Skript „Eigene Keys anzeigen“ starten.",
+      "Steam-Käufer: Rechtsklick auf das Spiel, Verwalten, CD-Keys. Ob der Key auch für die CD-Fassung gilt, vorher zu Hause testen."
+    ],
+    "eingeben": [
+      "Das Setup fragt bei der Installation danach.",
+      "Später ändern: im Mehrspieler unter Options, Multiplayer Options den Punkt für den CD-Key öffnen.",
+      "Meldet der Server „Key code in use“, nutzt gerade jemand denselben Key."
+    ]
+  }
 }

@@ -79,5 +79,14 @@
         "*.txt"
       ]
     }
-  ]
+  ],
+  "key": {
+    "finden": [
+      "DVD-Fassung: Handbuch oder Hülle.",
+      "Steam- und GOG-Fassung brauchen keinen Key. Dann die eigene Fassung zu Hause installieren."
+    ],
+    "eingeben": [
+      "Das Setup fragt bei der Installation danach."
+    ]
+  }
 }

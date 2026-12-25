@@ -80,5 +80,17 @@
         "Call.of.Duty.5.Uncut.Patch"
       ]
     }
-  ]
+  ],
+  "key": {
+    "finden": [
+      "DVD-Fassung: Rückseite des Handbuchs.",
+      "Noch installiert: Skript „Eigene Keys anzeigen“ starten.",
+      "Steam-Käufer: Rechtsklick auf das Spiel, Verwalten, CD-Keys. Ob der Key auch für die CD-Fassung gilt, vorher zu Hause testen."
+    ],
+    "eingeben": [
+      "Das Setup fragt bei der Installation danach.",
+      "Später ändern: im Mehrspieler unter Options, Multiplayer Options den Punkt für den CD-Key öffnen.",
+      "Meldet der Server „Key code in use“, nutzt gerade jemand denselben Key."
+    ]
+  }
 }

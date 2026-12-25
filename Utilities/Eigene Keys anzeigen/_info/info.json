@@ -1,0 +1,20 @@
+{
+  "name": "Eigene Keys anzeigen",
+  "kurz": "Zeigt die Keys von CoD 2, CoD 4, World at War und Battlefield 1942, die auf deinem PC installiert sind.",
+  "bezug": "gratis",
+  "genre": [
+    "Hilfsmittel"
+  ],
+  "downloads": [
+    {
+      "titel": "Skript für Windows",
+      "datei": "Eigene_Keys_anzeigen.cmd",
+      "hinweis": "liest nur, speichert und sendet nichts"
+    }
+  ],
+  "einrichtung": [
+    "Auf dem PC starten, auf dem das alte Spiel installiert ist.",
+    "Keys abschreiben und das Fenster schließen.",
+    "Steht dort „nicht gefunden“: in Handbuch, Hülle oder Steam nachsehen."
+  ]
+}

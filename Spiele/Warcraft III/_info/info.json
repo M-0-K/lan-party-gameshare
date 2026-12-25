@@ -56,5 +56,15 @@
       "quelle": "Spiele/Warcraft III",
       "hinweis": "ZIP, danach entpacken"
     }
-  ]
+  ],
+  "key": {
+    "finden": [
+      "Aufkleber in der CD-Hülle oder im Handbuch. Es sind zwei Keys: Reign of Chaos und Frozen Throne.",
+      "Früher bei Blizzard registriert: auf account.battle.net anmelden und bei den Spielen nach den klassischen Titeln sehen.",
+      "Aus einer alten Installation lässt sich der Key nicht ablesen."
+    ],
+    "eingeben": [
+      "Beim ersten Start beide Keys eingeben, wenn das Spiel danach fragt."
+    ]
+  }
 }

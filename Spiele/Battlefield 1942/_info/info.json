@@ -55,5 +55,16 @@
       "quelle": "Setups/Battlefield 1942",
       "hinweis": "ZIP, danach entpacken"
     }
-  ]
+  ],
+  "key": {
+    "finden": [
+      "CD-Fassung: Handbuch oder CD-Hülle.",
+      "Noch installiert: Skript „Eigene Keys anzeigen“ starten.",
+      "Beginnt der angezeigte Wert mit x und vier Ziffern, gehört dieser Anfang vermutlich nicht zum Key."
+    ],
+    "eingeben": [
+      "Das Setup fragt bei der Installation danach.",
+      "Zum Ändern das Spiel neu installieren. Das ist der sicherste Weg."
+    ]
+  }
 }

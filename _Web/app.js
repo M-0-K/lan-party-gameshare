@@ -150,6 +150,7 @@
         ${e.bilder && e.bilder.length ? `<section><h2>Bilder</h2><div class="bilder">${e.bilder.map((b, i) => `<a href="${esc(b)}" target="_blank"><img src="${esc(b)}" alt="Bild ${i + 1} aus ${esc(e.name)}" loading="lazy"></a>`).join('')}</div></section>` : ''}
         ${e.zuhause && e.zuhause.length ? `<section class="zuhause"><h2>Vor der Party zu Hause</h2>${schritte(e.zuhause)}</section>` : ''}
         ${abschnitt('Einrichten', e.einrichtung)}
+        ${e.key ? `<section><h2>Dein Key</h2>${keyText(e.key)}<p><a href="#/keys">Mehr Wege, alte Keys zu finden</a></p></section>` : ''}
         ${e.patches && e.patches.length ? `<section><h2>Patches</h2>${e.patches.length > 1 ? '<p>In dieser Reihenfolge installieren.</p>' : ''}${e.patches.map(p => datei(p) + (p.schritte ? schritte(p.schritte) : '')).join('')}</section>` : ''}
         ${abschnitt('LAN-Partie erstellen', e.hosten)}${abschnitt('Einer Partie beitreten', e.beitreten)}
         ${e.probleme && e.probleme.length ? `<section><h2>Wenn etwas klemmt</h2>${e.probleme.map(p => `<h3>${esc(p.problem)}</h3><p>${code(p.loesung)}</p>`).join('')}</section>` : ''}
@@ -171,6 +172,29 @@
         <div>${(u.downloads || []).map(d => datei(d)).join('')}</div></section>`).join('') || '<p class="leer-hinweis">Noch keine Utilities eingetragen.</p>');
     const ziel = id && document.getElementById('u-' + id);
     if (ziel) ziel.scrollIntoView();
+  }
+
+  // ---------- Keys ----------
+  const keyText = k => (k.finden ? `<h3>Alten Key finden</h3>${schritte(k.finden)}` : '') + (k.eingeben ? `<h3>Key eintragen</h3>${schritte(k.eingeben)}` : '');
+  function seiteKeys() {
+    const u = K.utilities.find(x => x.id === 'Eigene Keys anzeigen');
+    const mit = K.spiele.filter(s => s.key), ohne = K.spiele.filter(s => s.bezug === 'kauf' && !s.key);
+    inhalt.innerHTML = `<h1>Keys finden und eintragen</h1><p class="einleitung">Am besten zu Hause erledigen. Such deine Keys, bevor du ein altes Spiel deinstallierst oder den PC neu aufsetzt.</p>
+      <div class="spalten"><div>
+      <section><h2>Hier liegen deine alten Keys</h2>${schritte([
+        'Verpackung: auf der Rückseite des Handbuchs, in der Hülle oder auf einem Aufkleber an der CD.',
+        'Steam: Bibliothek öffnen, Rechtsklick auf das Spiel, Verwalten, dann CD-Keys. Den Punkt gibt es nur bei Spielen mit Key.',
+        'E-Mails: nach dem Spielnamen und „CD-Key“, „Seriennummer“ oder „Bestellung“ suchen.',
+        'Kundenkonto: bei Blizzard, EA oder Ubisoft anmelden und die registrierten Spiele ansehen.',
+        'Alter PC: Ist das Spiel dort noch installiert, zeigt das Skript auf dieser Seite viele Keys an.'])}</section>
+      <section><h2>Damit es auf der Party klappt</h2>${schritte([
+        'Jeder nimmt seinen eigenen Key. Haben zwei denselben, wirft der Server oft einen davon raus.',
+        'Key abfotografieren oder aufschreiben und mitbringen. Auf der Party gibt es kein Internet zum Nachsehen.',
+        'Beim Eintippen auf 0 und O, 1 und I sowie 8 und B achten.',
+        'Key nicht herumzeigen und nicht in den Chat schreiben.'])}</section>
+      ${mit.map(s => `<section><h2><a href="#/spiel/${encodeURIComponent(s.id)}">${esc(s.name)}</a></h2>${keyText(s.key)}</section>`).join('')}
+      </div><aside>${u ? `<section><h2>${esc(u.name)}</h2><p>${esc(u.kurz)}</p>${(u.downloads || []).map(d => datei(d, true)).join('')}${schritte(u.einrichtung || [])}</section>` : ''}
+      ${ohne.length ? `<section><h2>Hier brauchst du keinen Key</h2><ul class="schlicht">${ohne.map(s => `<li><a href="#/spiel/${encodeURIComponent(s.id)}">${esc(s.name)}</a>${/^Steam$/.test(s.plattform) ? ', läuft über deinen Steam-Account' : ''}</li>`).join('')}</ul></section>` : ''}</aside></div>`;
   }
 
   // ---------- Abstimmung ----------
@@ -240,9 +264,9 @@
     try { id = decodeURIComponent(t[1] || ''); } catch (e) { /* kaputter Link */ }
     if (vorher === '' && !bleib) scrollListe = window.scrollY;
     document.title = K.titel;
-    const tab = t[0] === 'utilities' || t[0] === 'abstimmung' ? t[0] : 'spiele';
+    const tab = t[0] === 'keys' || t[0] === 'utilities' || t[0] === 'abstimmung' ? t[0] : 'spiele';
     document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (t[0] === 'spiel') seiteSpiel(id); else if (t[0] === 'utilities') seiteUtilities(id); else if (t[0] === 'abstimmung') seiteAbstimmung(); else seiteSpiele();
+    if (t[0] === 'spiel') seiteSpiel(id); else if (t[0] === 'utilities') seiteUtilities(id); else if (t[0] === 'keys') seiteKeys(); else if (t[0] === 'abstimmung') seiteAbstimmung(); else seiteSpiele();
     if (!bleib) {
       if (!(t[0] === 'utilities' && id)) window.scrollTo(0, t[0] ? 0 : scrollListe);
       inhalt.focus({ preventScroll: true });

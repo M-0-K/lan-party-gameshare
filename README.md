@@ -40,6 +40,7 @@ Wichtige Felder:
 - `fuer_besitzer`: Installationsdateien für Kaufspiele. Gibt es nur am LAN-Server und erst, wenn der Gast
   bestätigt, dass er das Spiel gekauft hat. Nie auf dem Stick, online oder im Repo. Dateien mit Keys oder
   Cracks im Namen lässt das Programm weg, weitere Ausnahmen stehen in `ohne`.
+- `key`: `finden` und `eingeben`, je eine Liste mit Schritten. Echte Keys gehören nie in die `info.json`.
 - `status`: `getestet` (Partie mit mehreren PCs), `server` (LAN-Server antwortet), `startet` oder `ungetestet`
 - `downloads`, `patches`: `datei` liegt in `_info\dateien\`. Mit `url` lädt das Programm sie selbst,
   mit `quelle` holt es sie aus der Sammlung, zum Beispiel `Setups/Spiel/Patches`. Ordner werden gepackt.

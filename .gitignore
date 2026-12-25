@@ -30,6 +30,9 @@
 !/Utilities/*/_info/*.jpg
 !/Utilities/*/_info/*.png
 !/Utilities/*/_info/*.webp
+!/Utilities/Eigene Keys anzeigen/_info/dateien/
+/Utilities/Eigene Keys anzeigen/_info/dateien/*
+!/Utilities/Eigene Keys anzeigen/_info/dateien/Eigene_Keys_anzeigen.cmd
 !/Utilities/DirectPlay/_info/dateien/
 /Utilities/DirectPlay/_info/dateien/*
 !/Utilities/DirectPlay/_info/dateien/DirectPlay_einschalten.cmd

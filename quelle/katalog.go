@@ -40,6 +40,11 @@ type Problem struct {
 	Loesung string `json:"loesung"`
 }
 
+type Key struct {
+	Finden   []string `json:"finden,omitempty"`
+	Eingeben []string `json:"eingeben,omitempty"`
+}
+
 type Spieler struct {
 	Min int `json:"min"`
 	Max int `json:"max"`
@@ -65,6 +70,7 @@ type Eintrag struct {
 	// FuerBesitzer gibt es nur am LAN-Server und erst, wenn der Gast bestätigt,
 	// dass er das Spiel gekauft hat. Nie auf dem Stick oder online.
 	FuerBesitzer []Datei   `json:"fuer_besitzer,omitempty"`
+	Key          *Key      `json:"key,omitempty"`
 	Zuhause      []string  `json:"zuhause,omitempty"`
 	Einrichtung  []string  `json:"einrichtung,omitempty"`
 	Patches      []Datei   `json:"patches,omitempty"`

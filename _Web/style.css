@@ -16,7 +16,7 @@ button,input,select{font:inherit;color:inherit}
 #inhalt:focus{outline:none}
 .kopf{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 2rem;padding:.75rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--linie)}
 .marke{font:700 1.35rem var(--display);color:var(--text);text-decoration:none}
-nav{display:flex;gap:.25rem;margin-left:-.75rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem;margin-left:-.75rem}
 nav a{color:var(--leise);text-decoration:none;padding:.6rem .75rem;border-bottom:3px solid transparent}
 nav a:hover{color:var(--text)}
 nav a[aria-current]{color:var(--text);border-color:var(--amber)}
@@ -68,6 +68,7 @@ dt{color:var(--leise)}dd{margin:0}
 .spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:2.5rem;align-items:start}
 .spalten>*>section{margin-bottom:2.25rem}
 section h2{font-size:1.4rem;margin-bottom:.75rem}
+section h2 a{color:inherit}
 section h3{font-size:1.05rem;margin:1rem 0 .4rem}
 section p{max-width:68ch;margin:0 0 .75rem}
 ol{margin:0;padding-left:1.4rem;max-width:68ch}
