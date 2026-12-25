@@ -28,8 +28,8 @@
     "Absprechen, welche Version alle nehmen. Reforged und die klassische Fassung passen nicht zusammen."
   ],
   "einrichtung": [
-    "ZIP vom Server herunterladen und ganz entpacken.",
-    "`Frozen Throne.exe` starten und deinen eigenen Key eingeben, wenn das Spiel danach fragt."
+    "Deine eigene Fassung mit deinen Keys installieren.",
+    "`Frozen Throne.exe` starten."
   ],
   "hosten": [
     "Lokales Netzwerk, dann Spiel erstellen. Eigene Karten werden beim Beitreten übertragen.",
@@ -47,14 +47,6 @@
     {
       "problem": "Server erscheint nicht in der Liste",
       "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
-    }
-  ],
-  "fuer_besitzer": [
-    {
-      "titel": "Komplettes Spiel",
-      "datei": "Warcraft III.zip",
-      "quelle": "Spiele/Warcraft III",
-      "hinweis": "ZIP, danach entpacken"
     }
   ],
   "key": {

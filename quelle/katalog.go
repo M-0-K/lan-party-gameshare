@@ -236,6 +236,17 @@ func (e *Eintrag) setzeBilder(cover, ersatz string, bilder []string) {
 	}
 }
 
+// pakete nennt die ZIPs in Downloads, die zu einem Eintrag gehören. Andere gibt niemand heraus.
+func (k Katalog) pakete() map[string]bool {
+	m := map[string]bool{}
+	for _, e := range slices.Concat(k.Spiele, k.Utilities) {
+		if e.Packen {
+			m[ordnerDownloads+"/"+e.ID+".zip"] = true
+		}
+	}
+	return m
+}
+
 // fuerOnline lässt nur Bilder aus _info/online mit Bildnachweis übrig.
 func fuerOnline(k Katalog) Katalog {
 	filter := func(art string, liste []Eintrag) []Eintrag {

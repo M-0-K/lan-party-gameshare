@@ -51,8 +51,8 @@ func fingerabdruck(ordner string, ohne auslassen) (string, int64, error) {
 
 type auslassen func(rel string) bool
 
-// Keys und Cracks kommen nie in ein Paket für Besitzer. *.w3k sind die Keys von Warcraft III.
-var heikel = regexp.MustCompile(`(?i)crack|keygen|serial|unpacked|(^|[^a-z])(cd[ _.-]?)?keys?([^a-z]|$)|\.w3k$`)
+// Keys und Cracks kommen nie in ein Paket. *.w3k sind die Keys von Warcraft III, in *.nfo stehen oft Seriennummern.
+var heikel = regexp.MustCompile(`(?i)crack|keygen|serial|unpacked|(^|[^a-z])(cd[ _.-]?)?keys?([^a-z]|$)|\.(w3k|nfo|diz)$`)
 
 func fuerBesitzer(d Datei) auslassen {
 	return func(rel string) bool {
@@ -446,7 +446,12 @@ func stick(wurzel, ziel string) error {
 		return errors.New("Ziel ist der Ordner selbst")
 	}
 	kopiert := 0
+	k, _ := leseKatalog(wurzel)
+	pakete := k.pakete()
 	err := oeffentlich(wurzel, true, func(rel string) error {
+		if s := filepath.ToSlash(rel); strings.HasPrefix(s, ordnerDownloads+"/") && !pakete[s] {
+			return nil
+		}
 		von, nach := filepath.Join(wurzel, rel), filepath.Join(ziel, rel)
 		a, err := os.Stat(von)
 		if err != nil {

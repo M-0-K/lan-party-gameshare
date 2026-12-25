@@ -47,9 +47,12 @@ func TestFreigabe(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	lege(t, w, "Downloads/Fremd.zip", "x")
+	s.neuEinlesen(false)
 	h := s.handler()
 	for p, soll := range map[string]int{
-		"/": 200, "/_Web/app.js": 200, "/Downloads/A.zip": 200, "/Spiele/A/_info/bild.png": 200,
+		"/Downloads/Fremd.zip": 404,
+		"/":                    200, "/_Web/app.js": 200, "/Downloads/A.zip": 200, "/Spiele/A/_info/bild.png": 200,
 		"/Spiele/A/_info/dateien/patch%201.exe": 200,
 		"/einstellungen.json":                   404, "/_Daten/pakete.json": 404, "/Aussortiert/geheim.exe": 404,
 		"/Spiele/A/spiel.exe": 404, "/Spiele/Kauf/spiel.exe": 404, "/Downloads/Kauf.zip": 404,
@@ -82,10 +85,11 @@ func TestFreigabe(t *testing.T) {
 
 func TestStick(t *testing.T) {
 	w, z := aufbau(t), t.TempDir()
+	lege(t, w, "Downloads/Fremd.zip", "x")
 	if err := stick(w, z); err != nil {
 		t.Fatal(err)
 	}
-	for p, soll := range map[string]bool{"LANPARTY.html": true, "Downloads/B.zip": true, "Spiele/A/_info/dateien/patch 1.exe": true,
+	for p, soll := range map[string]bool{"LANPARTY.html": true, "Downloads/B.zip": true, "Downloads/Fremd.zip": false, "Spiele/A/_info/dateien/patch 1.exe": true,
 		"Spiele/Kauf/spiel.exe": false, "Spiele/A/spiel.exe": false, "einstellungen.json": false, "Aussortiert": false, "_Daten": false} {
 		if _, err := os.Stat(filepath.Join(z, "LANPARTY", p)); (err == nil) != soll {
 			t.Errorf("%s vorhanden=%v", p, err == nil)
@@ -165,7 +169,7 @@ func TestQuelle(t *testing.T) {
 
 func TestBesitzer(t *testing.T) {
 	w := aufbau(t)
-	for _, f := range []string{"setup.exe", "data/keyboard.cfg", "CD-Key.txt", "key.jpg", "Crack/x.exe", "roc.w3k", "bild.jpg", "data/bild.jpg"} {
+	for _, f := range []string{"setup.exe", "data/keyboard.cfg", "CD-Key.txt", "key.jpg", "x.nfo", "Crack/x.exe", "roc.w3k", "bild.jpg", "data/bild.jpg"} {
 		lege(t, w, "Setups/K/"+f, "x")
 	}
 	lege(t, w, "Spiele/Kauf/_info/info.json", `{"name":"K","bezug":"kauf","fuer_besitzer":[{"titel":"K","datei":"K.zip","quelle":"Setups/K","ohne":["*.jpg"]}]}`)

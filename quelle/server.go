@@ -39,6 +39,7 @@ type Server struct {
 	stand  Stand
 	spiele map[string]bool
 	kauf   map[string]bool
+	pakete map[string]bool
 }
 
 // erlaubt entscheidet, was öffentlich ist: Website, Bilder, angebotene Dateien, ZIPs.
@@ -76,6 +77,15 @@ func (s *Server) datei(w http.ResponseWriter, r *http.Request) {
 	if err != nil || !erlaubt(p) {
 		http.NotFound(w, r)
 		return
+	}
+	if strings.HasPrefix(p, ordnerDownloads+"/") {
+		s.mu.Lock()
+		ok := s.pakete[p]
+		s.mu.Unlock()
+		if !ok {
+			http.NotFound(w, r)
+			return
+		}
 	}
 	s.sende(w, r, p, lokal)
 }
@@ -299,7 +309,7 @@ func (s *Server) neuEinlesen(zeigen bool) {
 	}
 	s.mu.Lock()
 	neu := len(m) != len(s.spiele)
-	s.spiele, s.kauf = m, kauf
+	s.spiele, s.kauf, s.pakete = m, kauf, k.pakete()
 	s.mu.Unlock()
 	if zeigen {
 		zeigeWarnungen(warn)

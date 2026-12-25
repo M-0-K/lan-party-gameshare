@@ -25,8 +25,7 @@
     "Einmal starten und die Auflösung einstellen."
   ],
   "einrichtung": [
-    "ZIP vom Server herunterladen und ganz entpacken.",
-    "`bf1942-setup.exe` starten und mit deinem eigenen Key installieren.",
+    "Von der eigenen CD installieren, dabei fragt das Setup nach deinem Key.",
     "Spiel starten und ein Profil anlegen."
   ],
   "hosten": [
@@ -46,14 +45,6 @@
     {
       "problem": "Server erscheint nicht in der Liste",
       "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
-    }
-  ],
-  "fuer_besitzer": [
-    {
-      "titel": "Installationsdateien",
-      "datei": "Battlefield 1942.zip",
-      "quelle": "Setups/Battlefield 1942",
-      "hinweis": "ZIP, danach entpacken"
     }
   ],
   "key": {
