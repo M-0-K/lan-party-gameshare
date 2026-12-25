@@ -231,15 +231,22 @@ func TestSeite(t *testing.T) {
 	lege(t, w, "Utilities/U/_info/info.json", `{"name":"U","bezug":"gratis","downloads":[{"titel":"1","datei":"a.cmd","online":true},{"titel":"2","datei":"b.exe"}]}`)
 	lege(t, w, "Utilities/U/_info/dateien/a.cmd", "echo")
 	lege(t, w, "Utilities/U/_info/dateien/b.exe", "MZ")
+	lege(t, w, "Spiele/Frei/_info/info.json", `{"name":"F","bezug":"gratis","bildnachweis":["ich, CC0"]}`)
+	lege(t, w, "Spiele/Frei/_info/cover.jpg", "lokal")
+	lege(t, w, "Spiele/Frei/_info/online/frei.png", "frei")
+	lege(t, w, "Spiele/A/_info/online/ohne.png", "ohne Nachweis")
 	z := filepath.Join(w, "public")
 	if err := seite(w, z); err != nil {
 		t.Fatal(err)
 	}
-	for p, soll := range map[string]bool{"index.html": true, "_Web/spiele.js": true, "Utilities/U/_info/dateien/a.cmd": true, "Utilities/U/_info/dateien/b.exe": false, "Spiele/A/_info/bild.png": true,
+	for p, soll := range map[string]bool{"index.html": true, "_Web/spiele.js": true, "Utilities/U/_info/dateien/a.cmd": true, "Utilities/U/_info/dateien/b.exe": false, "Spiele/A/_info/bild.png": false, "Spiele/A/_info/online/ohne.png": false, "Spiele/Frei/_info/cover.jpg": false, "Spiele/Frei/_info/online/frei.png": true,
 		"Spiele/A/_info/dateien": false, "Downloads": false, "Spiele/A/spiel.exe": false, "einstellungen.json": false} {
 		if _, err := os.Stat(filepath.Join(z, p)); (err == nil) != soll {
 			t.Errorf("%s vorhanden=%v", p, err == nil)
 		}
+	}
+	if b, _ := os.ReadFile(filepath.Join(z, "_Web/spiele.js")); strings.Contains(string(b), "cover.jpg") || strings.Contains(string(b), "bild.png") || !strings.Contains(string(b), "online/frei.png") {
+		t.Errorf("falsche Bilder im Online-Katalog: %s", b)
 	}
 	if b, _ := os.ReadFile(filepath.Join(z, "_Web/modus.js")); !strings.Contains(string(b), "true") {
 		t.Error("Infoseite ist nicht im Vorab-Modus")

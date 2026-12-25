@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -71,7 +72,9 @@ type Eintrag struct {
 	Downloads    []Datei  `json:"downloads,omitempty"`
 	// FuerBesitzer gibt es nur am LAN-Server und erst, wenn der Gast bestätigt,
 	// dass er das Spiel gekauft hat. Nie auf dem Stick oder online.
-	FuerBesitzer []Datei   `json:"fuer_besitzer,omitempty"`
+	FuerBesitzer []Datei `json:"fuer_besitzer,omitempty"`
+	// Bildnachweis nennt Urheber und Lizenz der Bilder in _info/online. Ohne ihn bleiben sie offline.
+	Bildnachweis []string  `json:"bildnachweis,omitempty"`
 	Key          *Key      `json:"key,omitempty"`
 	Zuhause      []string  `json:"zuhause,omitempty"`
 	Einrichtung  []string  `json:"einrichtung,omitempty"`
@@ -90,6 +93,7 @@ type Eintrag struct {
 }
 
 type Katalog struct {
+	wurzel    string
 	Titel     string    `json:"titel"`
 	Spiele    []Eintrag `json:"spiele"`
 	Utilities []Eintrag `json:"utilities"`
@@ -107,6 +111,7 @@ const (
 	ordnerDownloads = "Downloads"
 	ordnerDaten     = "_Daten"
 	ordnerBesitzer  = "Besitzer"
+	ordnerOnline    = "online"
 )
 
 func webPfad(teile ...string) string {
@@ -206,6 +211,50 @@ func pruefeDateien(liste []Datei, id, ordner, web string) (warn []string) {
 	return
 }
 
+// leseBilder trennt cover.* von den übrigen Bildern eines Ordners.
+func leseBilder(ordner, web string) (cover string, bilder []string) {
+	liste, _ := os.ReadDir(ordner)
+	for _, b := range liste {
+		if b.IsDir() || strings.HasPrefix(b.Name(), ".") || !istBild(b.Name()) {
+			continue
+		}
+		p := web + "/" + webPfad(b.Name())
+		if strings.HasPrefix(strings.ToLower(b.Name()), "cover.") {
+			cover = p
+		} else {
+			bilder = append(bilder, p)
+		}
+	}
+	return
+}
+
+// setzeBilder nimmt als Titelbild das erste vorhandene Cover, sonst das erste Bild.
+func (e *Eintrag) setzeBilder(cover, ersatz string, bilder []string) {
+	e.Cover, e.Bilder = cmp.Or(cover, ersatz), bilder
+	if e.Cover == "" && len(bilder) > 0 {
+		e.Cover = bilder[0]
+	}
+}
+
+// fuerOnline lässt nur Bilder aus _info/online mit Bildnachweis übrig.
+func fuerOnline(k Katalog) Katalog {
+	filter := func(art string, liste []Eintrag) []Eintrag {
+		liste = slices.Clone(liste)
+		for i := range liste {
+			e := &liste[i]
+			cover, bilder := "", []string(nil)
+			if len(e.Bildnachweis) > 0 {
+				p := webPfad(art, e.ID, ordnerInfo, ordnerOnline)
+				cover, bilder = leseBilder(filepath.Join(k.wurzel, art, e.ID, ordnerInfo, ordnerOnline), p)
+			}
+			e.setzeBilder(cover, "", bilder)
+		}
+		return liste
+	}
+	k.Spiele, k.Utilities = filter(ordnerSpiele, k.Spiele), filter(ordnerUtilities, k.Utilities)
+	return k
+}
+
 func istBild(name string) bool {
 	switch strings.ToLower(filepath.Ext(name)) {
 	case ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif":
@@ -238,21 +287,12 @@ func leseOrdner(wurzel, art string, pakete map[string]Paket) (liste []Eintrag, w
 			continue
 		}
 		e.ID = id
-		bilder, _ := os.ReadDir(info)
-		for _, b := range bilder {
-			if b.IsDir() || !istBild(b.Name()) {
-				continue
-			}
-			p := webPfad(art, id, ordnerInfo, b.Name())
-			if strings.HasPrefix(strings.ToLower(b.Name()), "cover.") {
-				e.Cover = p
-			} else {
-				e.Bilder = append(e.Bilder, p)
-			}
+		cover, bilder := leseBilder(info, webPfad(art, id, ordnerInfo))
+		coverFrei, bilderFrei := leseBilder(filepath.Join(info, ordnerOnline), webPfad(art, id, ordnerInfo, ordnerOnline))
+		if len(e.Bildnachweis) == 0 && (coverFrei != "" || len(bilderFrei) > 0) {
+			warn = append(warn, id+`: Bilder in _info\online brauchen "bildnachweis" in der info.json, sonst erscheinen sie nicht online`)
 		}
-		if e.Cover == "" && len(e.Bilder) > 0 {
-			e.Cover = e.Bilder[0]
-		}
+		e.setzeBilder(cover, coverFrei, append(bilder, bilderFrei...))
 		dateien, web := filepath.Join(info, "dateien"), webPfad(art, id, ordnerInfo, "dateien")
 		warn = append(warn, pruefeDateien(e.Downloads, id, dateien, web)...)
 		warn = append(warn, pruefeDateien(e.Patches, id, dateien, web)...)
@@ -285,7 +325,7 @@ func leseOrdner(wurzel, art string, pakete map[string]Paket) (liste []Eintrag, w
 func leseKatalog(wurzel string) (Katalog, []string) {
 	pakete := map[string]Paket{}
 	leseJSON(filepath.Join(wurzel, ordnerDaten, "pakete.json"), &pakete)
-	k := Katalog{Titel: leseEinstellungen(wurzel).Titel}
+	k := Katalog{wurzel: wurzel, Titel: leseEinstellungen(wurzel).Titel}
 	var w1, w2 []string
 	k.Spiele, w1 = leseOrdner(wurzel, ordnerSpiele, pakete)
 	k.Utilities, w2 = leseOrdner(wurzel, ordnerUtilities, pakete)
@@ -304,14 +344,21 @@ func leseKatalog(wurzel string) (Katalog, []string) {
 	return k, warn
 }
 
-// schreibeKatalog legt _Web/spiele.js ab. Ein Skript statt JSON, weil Browser
-// bei file:// das Nachladen von JSON blockieren.
-func schreibeKatalog(wurzel string, k Katalog) error {
+// katalogJS ist ein Skript statt JSON, weil Browser bei file:// das Nachladen von JSON blockieren.
+func katalogJS(k Katalog) ([]byte, error) {
 	b, err := json.Marshal(k)
+	if err != nil {
+		return nil, err
+	}
+	return append(append([]byte("window.KATALOG = "), b...), ";\n"...), nil
+}
+
+// schreibeKatalog legt _Web/spiele.js ab.
+func schreibeKatalog(wurzel string, k Katalog) error {
+	neu, err := katalogJS(k)
 	if err != nil {
 		return err
 	}
-	neu := append(append([]byte("window.KATALOG = "), b...), ";\n"...)
 	ziel := filepath.Join(wurzel, "_Web", "spiele.js")
 	if alt, err := os.ReadFile(ziel); err == nil && bytes.Equal(alt, neu) {
 		return nil

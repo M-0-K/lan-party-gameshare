@@ -8,7 +8,9 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"net/http"
+	"net/url"
 	"os"
 	"path"
 	"path/filepath"
@@ -362,7 +364,7 @@ func oeffentlich(wurzel string, mitDownloads bool, f func(rel string) error) err
 				return nil
 			case len(teile) == 3 && teile[2] == ordnerInfo:
 				return nil
-			case len(teile) == 4 && teile[2] == ordnerInfo && teile[3] == "dateien" && mitDownloads:
+			case len(teile) == 4 && teile[2] == ordnerInfo && (teile[3] == "dateien" || teile[3] == ordnerOnline) && mitDownloads:
 				return nil
 			}
 			return filepath.SkipDir
@@ -374,17 +376,55 @@ func oeffentlich(wurzel string, mitDownloads bool, f func(rel string) error) err
 	})
 }
 
-// infoseite listet alles für Infoseite und Vorab-Paket: Website, Bilder und eigene Skripte.
-func infoseite(wurzel string, f func(rel string) error) error {
-	if err := oeffentlich(wurzel, false, f); err != nil {
+// infoseite liefert alles für Infoseite und Vorab-Paket: Website, freie Bilder und eigene Skripte.
+// Lokale Bilder bleiben draußen, der Katalog nennt sie dort auch nicht.
+func infoseite(wurzel string, f func(rel string, inhalt []byte) error) error {
+	k, _ := leseKatalog(wurzel)
+	k = fuerOnline(k)
+	js, err := katalogJS(k)
+	if err != nil {
 		return err
 	}
-	k, _ := leseKatalog(wurzel)
+	fest := map[string][]byte{"_Web/spiele.js": js, "_Web/modus.js": []byte("window.VORAB = true;\n")}
+	lies := func(rel string) error {
+		b, err := os.ReadFile(filepath.Join(wurzel, rel))
+		if err != nil {
+			return err
+		}
+		return f(rel, b)
+	}
+	for _, rel := range slices.Sorted(maps.Keys(fest)) {
+		if err := f(filepath.FromSlash(rel), fest[rel]); err != nil {
+			return err
+		}
+	}
+	err = oeffentlich(wurzel, false, func(rel string) error {
+		s := filepath.ToSlash(rel)
+		if fest[s] != nil || strings.HasPrefix(s, ordnerSpiele+"/") || strings.HasPrefix(s, ordnerUtilities+"/") {
+			return nil
+		}
+		return lies(rel)
+	})
+	if err != nil {
+		return err
+	}
 	for art, liste := range map[string][]Eintrag{ordnerSpiele: k.Spiele, ordnerUtilities: k.Utilities} {
 		for _, e := range liste {
+			for _, p := range slices.Compact(slices.Sorted(slices.Values(append([]string{e.Cover}, e.Bilder...)))) {
+				if p == "" {
+					continue
+				}
+				p, err := url.PathUnescape(p)
+				if err != nil {
+					return err
+				}
+				if err := lies(filepath.FromSlash(p)); err != nil {
+					return err
+				}
+			}
 			for _, d := range e.Downloads {
 				if d.Online && d.Pfad != "" {
-					if err := f(filepath.Join(art, e.ID, ordnerInfo, "dateien", d.Datei)); err != nil {
+					if err := lies(filepath.Join(art, e.ID, ordnerInfo, "dateien", d.Datei)); err != nil {
 						return err
 					}
 				}
@@ -468,14 +508,7 @@ func vorab(wurzel string) error {
 	}
 	defer f.Close()
 	z := zip.NewWriter(f)
-	err = infoseite(wurzel, func(rel string) error {
-		b, err := os.ReadFile(filepath.Join(wurzel, rel))
-		if err != nil {
-			return err
-		}
-		if filepath.ToSlash(rel) == "_Web/modus.js" {
-			b = []byte("window.VORAB = true;\n")
-		}
+	err = infoseite(wurzel, func(rel string, b []byte) error {
 		w, err := z.Create("LANPARTY/" + filepath.ToSlash(rel))
 		if err != nil {
 			return err
@@ -498,18 +531,16 @@ func seite(wurzel, ziel string) error {
 	if l, err := os.ReadDir(ziel); err == nil && len(l) > 0 {
 		return fmt.Errorf("Zielordner %q ist nicht leer", ziel)
 	}
-	k, warn := leseKatalog(wurzel)
+	_, warn := leseKatalog(wurzel)
 	zeigeWarnungen(warn)
-	if err := schreibeKatalog(wurzel, k); err != nil {
-		return err
-	}
-	err := infoseite(wurzel, func(rel string) error {
-		return kopiere(filepath.Join(wurzel, rel), filepath.Join(ziel, rel))
+	err := infoseite(wurzel, func(rel string, b []byte) error {
+		p := filepath.Join(ziel, rel)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			return err
+		}
+		return os.WriteFile(p, b, 0o644)
 	})
 	if err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(ziel, "_Web", "modus.js"), []byte("window.VORAB = true;\n"), 0o644); err != nil {
 		return err
 	}
 	return kopiere(filepath.Join(wurzel, "LANPARTY.html"), filepath.Join(ziel, "index.html"))

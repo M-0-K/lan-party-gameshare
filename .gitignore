@@ -1,4 +1,5 @@
 # Erst alles ignorieren, dann nur Website, Infos und Quelltext erlauben.
+# Bilder direkt in _info bleiben lokal, nur _info/online (freie Lizenz) kommt ins Repo.
 # So landen Spiele, Setups, Keys und Aussortiertes nie im Repo.
 /*
 !/.gitignore
@@ -17,19 +18,24 @@
 !/Spiele/*/_info/
 /Spiele/*/_info/*
 !/Spiele/*/_info/info.json
-!/Spiele/*/_info/*.jpg
-!/Spiele/*/_info/*.jpeg
-!/Spiele/*/_info/*.png
-!/Spiele/*/_info/*.webp
+!/Spiele/*/_info/online/
+/Spiele/*/_info/online/*
+!/Spiele/*/_info/online/*.jpg
+!/Spiele/*/_info/online/*.jpeg
+!/Spiele/*/_info/online/*.png
+!/Spiele/*/_info/online/*.webp
 
 !/Utilities/
 /Utilities/*/*
 !/Utilities/*/_info/
 /Utilities/*/_info/*
 !/Utilities/*/_info/info.json
-!/Utilities/*/_info/*.jpg
-!/Utilities/*/_info/*.png
-!/Utilities/*/_info/*.webp
+!/Utilities/*/_info/online/
+/Utilities/*/_info/online/*
+!/Utilities/*/_info/online/*.jpg
+!/Utilities/*/_info/online/*.jpeg
+!/Utilities/*/_info/online/*.png
+!/Utilities/*/_info/online/*.webp
 !/Utilities/Eigene Keys anzeigen/_info/dateien/
 /Utilities/Eigene Keys anzeigen/_info/dateien/*
 !/Utilities/Eigene Keys anzeigen/_info/dateien/Eigene_Keys_anzeigen.cmd

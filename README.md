@@ -5,7 +5,7 @@ Spieleseite für die LAN-Party: stöbern, herunterladen, einrichten, abstimmen.
 | Wo | Was geht |
 |---|---|
 | LAN-Server (`Server_starten.cmd`) | alles |
-| USB-Stick (`LANPARTY.html` doppelklicken) | alles außer Likes und Abstimmung |
+| USB-Stick (`LANPARTY.html` doppelklicken) | alles außer Likes, Abstimmung und Kaufspielen |
 | GitHub Pages, Vorab-Paket | ansehen, Anleitungen, Links zu Originalseiten |
 
 ## Einrichten
@@ -29,8 +29,11 @@ Push auf `main` die Seite neu. Mit einem kostenlosen GitHub-Konto geht das nur i
 1. Spiel nach `Spiele\<Name>\` legen. Bei Kaufspielen bleibt der Ordner bis auf `_info` leer.
 2. `Spiele\_Vorlage\_info` hineinkopieren und `info.json` ausfüllen. Unbenutzte Felder löschen.
 3. Bilder nach `_info\` legen: `cover.jpg` wird das Titelbild, alle anderen werden Screenshots.
+   Sie bleiben lokal (Server und Stick) und kommen nie ins Repo oder auf die Online-Seite.
+   Bilder mit freier Lizenz dürfen nach `_info\online\`. Dazu Urheber und Lizenz in `bildnachweis` eintragen,
+   zum Beispiel `["Teeworlds-Team, CC BY-SA 3.0"]`. Ohne Nachweis erscheinen sie nicht online.
 4. `Aktualisieren.cmd` starten. Fehler nennt das Programm mit Spiel und Zeile.
-5. `info.json` und Bilder committen, dann erscheint das Spiel auch online.
+5. `info.json` und `_info\online` committen, dann erscheint das Spiel auch online.
 
 Wichtige Felder:
 
@@ -52,7 +55,7 @@ Utilities funktionieren genauso, nur im Ordner `Utilities`.
 ## Was öffentlich ist
 
 Der Server gibt nur die Website, Bilder, `_info\dateien` und `Downloads\*.zip` heraus.
-Die `.gitignore` lässt nur Website, Infos, Bilder und Quelltext ins Repo.
+Die `.gitignore` lässt nur Website, Infos, Bilder aus `_info\online` und Quelltext ins Repo.
 
 ## Befehle
 

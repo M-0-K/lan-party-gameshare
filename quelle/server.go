@@ -61,7 +61,8 @@ func erlaubt(p string) bool {
 		if len(t) < 4 || t[2] != ordnerInfo || strings.HasPrefix(t[1], "_") {
 			return false
 		}
-		return len(t) == 4 && istBild(t[3]) || len(t) == 5 && t[3] == "dateien" && !strings.HasSuffix(t[4], ".teil")
+		return len(t) == 4 && istBild(t[3]) || len(t) == 5 && t[3] == ordnerOnline && istBild(t[4]) ||
+			len(t) == 5 && t[3] == "dateien" && !strings.HasSuffix(t[4], ".teil")
 	}
 	return false
 }

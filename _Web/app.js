@@ -20,7 +20,7 @@
   const FARBEN = ['#8c3b2e', '#2d5f73', '#6b5a1e', '#4d6b3c', '#70405f', '#3f5188', '#8a4a17', '#2f6a5c'];
   function farbe(name) { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return FARBEN[h % FARBEN.length]; }
   function cover(e) {
-    return e.cover ? `<div class="cover"><img src="${esc(e.cover)}" alt="" loading="lazy"></div>`
+    return e.cover ? `<div class="cover"><img class="hinten" src="${esc(e.cover)}" alt="" loading="lazy"><img src="${esc(e.cover)}" alt="" loading="lazy"></div>`
       : `<div class="cover leer" style="--c:${farbe(e.name)}" aria-hidden="true"><span>${esc(e.name)}</span></div>`;
   }
   const schritte = l => '<ol>' + l.map(s => `<li>${code(s)}</li>`).join('') + '</ol>';
@@ -148,6 +148,7 @@
       <div class="spalten"><div>
         ${text ? `<section><h2>Worum geht's?</h2>${text}</section>` : ''}
         ${e.bilder && e.bilder.length ? `<section><h2>Bilder</h2><div class="bilder">${e.bilder.map((b, i) => `<a href="${esc(b)}" target="_blank"><img src="${esc(b)}" alt="Bild ${i + 1} aus ${esc(e.name)}" loading="lazy"></a>`).join('')}</div></section>` : ''}
+        ${e.cover && e.bildnachweis ? `<p class="nachweis">Bildnachweis: ${e.bildnachweis.map(esc).join('; ')}</p>` : ''}
         ${e.zuhause && e.zuhause.length ? `<section class="zuhause"><h2>Vor der Party zu Hause</h2>${schritte(e.zuhause)}</section>` : ''}
         ${abschnitt('Einrichten', e.einrichtung)}
         ${e.key ? `<section><h2>Dein Key</h2>${keyText(e.key)}<p><a href="#/keys">Mehr Wege, alte Keys zu finden</a></p></section>` : ''}
