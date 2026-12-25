@@ -13,26 +13,27 @@
     "min": 2,
     "max": 16
   },
-  "runde": "5 bis 10 Minuten",
-  "jahr": 2007,
   "bezug": "gratis",
   "installation": "keine",
-  "status": "startet",
+  "status": "server",
   "packen": true,
+  "jahr": 2007,
+  "runde": "5 bis 10 Minuten",
   "einrichtung": [
-    "ZIP herunterladen und entpacken, nicht direkt aus der ZIP starten.",
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
     "`teeworlds.exe` starten.",
     "Unter Settings einen Namen eintragen."
   ],
   "hosten": [
     "`LAN-Server_starten.cmd` im Spielordner starten.",
-    "Fragt die Firewall: private Netzwerke zulassen."
+    "Karte und Modus stehen in `lan_server.cfg`: dm, tdm, ctf, lms oder lts.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
   ],
   "beitreten": [
     "Play anklicken, dann den Reiter LAN.",
-    "Server auswählen und Connect. Taucht er nicht auf, die IP des Servers von Hand eintragen."
+    "Taucht der Server nicht auf: mit F1 die Konsole öffnen und `connect IP-Adresse:8303` eingeben."
   ],
-  "ports": "UDP 8303",
+  "ports": "UDP 8303 bis 8310",
   "links": [
     {
       "titel": "Offizielle Seite",

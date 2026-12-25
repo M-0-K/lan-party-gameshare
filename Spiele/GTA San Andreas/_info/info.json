@@ -1,0 +1,56 @@
+{
+  "name": "GTA San Andreas mit SA-MP",
+  "kurz": "San Andreas mit allen zusammen: Gun Game, Verfolgungsjagden und Unsinn.",
+  "beschreibung": "Mit dem Zusatz SA-MP läuft ganz San Andreas als Mehrspielerspiel. Auf unserem Server ist Gun Game eingestellt: Jeder Abschuss bringt die nächste Waffe.\n\nFür Leute, die das Spiel schon besitzen und zu Hause etwas Vorbereitung mitbringen.",
+  "genre": [
+    "Open World",
+    "Shooter"
+  ],
+  "modus": [
+    "Gegeneinander"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 50
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "server",
+  "plattform": "Steam oder DVD",
+  "jahr": 2005,
+  "runde": "15 Minuten",
+  "groesse_mb": 4800,
+  "shop": [],
+  "zuhause": [
+    "Eigene Fassung installieren und einmal starten.",
+    "SA-MP-Client installieren. Er braucht die Spielversion 1.0, neuere Steam-Fassungen passen ohne Anpassung nicht."
+  ],
+  "einrichtung": [
+    "`gta_sa.exe` starten, Auflösung wählen und prüfen, ob das Spiel läuft.",
+    "Danach `samp.exe` starten und oben den Namen eintragen."
+  ],
+  "hosten": [
+    "Im Ordner `LAN-Server` die `LAN-Server_starten.cmd` starten.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "`samp.exe` starten und den Server mit `IP-Adresse:7777` hinzufügen.",
+    "Server doppelklicken."
+  ],
+  "ports": "UDP 7777",
+  "braucht": [
+    "DirectX"
+  ],
+  "probleme": [
+    {
+      "problem": "Der Server startet nicht, weil msvcp140.dll oder vcruntime140.dll fehlt",
+      "loesung": "Unter Utilities die Visual-C++-Laufzeit in der 32-Bit-Fassung installieren. Das betrifft nur den PC mit dem Server."
+    }
+  ],
+  "links": [
+    {
+      "titel": "open.mp, Nachfolger von SA-MP",
+      "url": "https://github.com/openmultiplayer/launcher/releases"
+    }
+  ]
+}

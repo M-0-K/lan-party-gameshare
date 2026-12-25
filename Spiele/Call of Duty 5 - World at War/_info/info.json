@@ -1,0 +1,72 @@
+{
+  "name": "Call of Duty: World at War",
+  "kurz": "Zweiter Weltkrieg in düster, dazu der allererste Zombie-Modus.",
+  "beschreibung": "Neben normalen Mehrspielergefechten gibt es den Zombie-Modus: Zu viert verbarrikadiert ihr ein Haus und haltet Welle um Welle durch.\n\nZombies ist perfekt für vier Leute, die gerade auf eine andere Runde warten.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Koop"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 32
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "ungetestet",
+  "plattform": "Steam oder CD",
+  "jahr": 2008,
+  "runde": "10 bis 15 Minuten, Zombies auch länger",
+  "groesse_mb": 8192,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/app/10090/"
+    }
+  ],
+  "zuhause": [
+    "Spiel mit deinem eigenen Key installieren.",
+    "Steam-Fassung: einmal online starten, dann Steam in den Offlinemodus setzen und ohne Internet testen."
+  ],
+  "einrichtung": [
+    "Spiel installieren.",
+    "CD-Fassung: alle Patches der Reihe nach installieren.",
+    "Einmal starten und Namen eintragen."
+  ],
+  "patches": [
+    {
+      "titel": "Patches 1.2 bis 1.7",
+      "datei": "CoD-WaW-Patches.zip",
+      "version": "1.7",
+      "quelle": "Setups/Call of Duty 5 - World at War/Patches",
+      "schritte": [
+        "Nur für die CD-Fassung nötig.",
+        "ZIP entpacken. Die Ordner sind nummeriert.",
+        "In dieser Reihenfolge installieren: 1.2, 1.4, 1.5, 1.6, 1.7."
+      ]
+    }
+  ],
+  "hosten": [
+    "Multiplayer starten, dann Start New Server.",
+    "Bei Dedicated die Einstellung LAN wählen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen.",
+    "Zombies: normales Spiel starten, dann Co-op und LAN. Hier gehen höchstens vier Leute."
+  ],
+  "beitreten": [
+    "Multiplayer starten, dann Join Game und als Quelle Local wählen.",
+    "Alternativ in der Konsole `/connect IP-Adresse` eingeben."
+  ],
+  "ports": "UDP 28960",
+  "braucht": [
+    "DirectX"
+  ],
+  "probleme": [
+    {
+      "problem": "Server erscheint nicht in der Liste",
+      "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ]
+}

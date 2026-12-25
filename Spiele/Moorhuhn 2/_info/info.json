@@ -1,0 +1,24 @@
+{
+  "name": "Moorhuhn 2",
+  "kurz": "90 Sekunden, viele Hühner, eine Highscore-Liste.",
+  "beschreibung": "Der Büro-Klassiker um das Jahr 2000. Hühner abschießen, nachladen, Geheimnisse in der Landschaft finden.\n\nEinzelspieler, aber perfekt als Highscore-Wettbewerb an einem PC.",
+  "genre": [
+    "Geschicklichkeit",
+    "Partyspiel"
+  ],
+  "modus": [
+    "Einzelspieler"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 1
+  },
+  "bezug": "unklar",
+  "installation": "keine",
+  "status": "startet",
+  "jahr": 2000,
+  "runde": "90 Sekunden",
+  "einrichtung": [
+    "`Moorhuhn2.exe` starten."
+  ]
+}

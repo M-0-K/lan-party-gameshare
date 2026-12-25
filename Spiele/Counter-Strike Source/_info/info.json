@@ -1,0 +1,51 @@
+{
+  "name": "Counter-Strike: Source",
+  "kurz": "Counter-Strike mit besserer Grafik und Physik, mit Bots zum Auffüllen.",
+  "beschreibung": "Dasselbe Prinzip wie 1.6, nur moderner: Fässer rollen, Kisten fliegen, und Bots füllen leere Plätze.\n\nGut, wenn manche 1.6 zu alt finden oder die Teams nicht aufgehen.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 64
+  },
+  "bezug": "kauf",
+  "installation": "steam",
+  "status": "startet",
+  "plattform": "Steam",
+  "jahr": 2004,
+  "runde": "2 Minuten pro Runde",
+  "groesse_mb": 4300,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/app/240/"
+    }
+  ],
+  "zuhause": [
+    "Bei Steam kaufen, installieren und einmal starten.",
+    "Steam in den Offlinemodus setzen und einmal ohne Internet testen."
+  ],
+  "einrichtung": [
+    "Spiel starten und unter Options den Namen eintragen."
+  ],
+  "hosten": [
+    "Create Server wählen und auf LAN stellen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Find Servers, dann LAN.",
+    "Alternativ in der Konsole `connect IP-Adresse:27015` eingeben."
+  ],
+  "ports": "UDP 27015",
+  "probleme": [
+    {
+      "problem": "Beitreten wird abgelehnt",
+      "loesung": "Alle brauchen dieselbe Version. Steam-Fassungen laufen nur mit Steam-Fassungen zusammen."
+    }
+  ]
+}

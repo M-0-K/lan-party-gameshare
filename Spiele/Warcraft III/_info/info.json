@@ -1,0 +1,51 @@
+{
+  "name": "Warcraft III: The Frozen Throne",
+  "kurz": "Echtzeitstrategie mit Helden, und die Heimat unzähliger Fun-Maps.",
+  "beschreibung": "Vier Völker, starke Helden und schnelle Schlachten. Mindestens so beliebt sind die Fun-Maps: Tower Defense, Hero Arenas und die Ur-Fassung von DotA.\n\nBei den Fun-Maps finden auch Leute hinein, die mit Strategie sonst nichts anfangen können.",
+  "genre": [
+    "Strategie",
+    "Partyspiel"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Koop",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 12
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "startet",
+  "plattform": "CD",
+  "jahr": 2003,
+  "runde": "20 bis 60 Minuten",
+  "groesse_mb": 1500,
+  "zuhause": [
+    "Mit deinen eigenen Keys installieren, Reign of Chaos und Frozen Throne.",
+    "Absprechen, welche Version alle nehmen. Reforged und die klassische Fassung passen nicht zusammen."
+  ],
+  "einrichtung": [
+    "`Frozen Throne.exe` starten."
+  ],
+  "hosten": [
+    "Lokales Netzwerk, dann Spiel erstellen. Eigene Karten werden beim Beitreten übertragen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Lokales Netzwerk öffnen und das Spiel auswählen. Alle brauchen dieselbe Version."
+  ],
+  "ports": "TCP und UDP 6112",
+  "probleme": [
+    {
+      "problem": "Grafikfehler oder Absturz beim Start",
+      "loesung": "Verknüpfung mit dem Zusatz `-opengl` starten. Für den Fenstermodus `-window`."
+    },
+    {
+      "problem": "Server erscheint nicht in der Liste",
+      "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ]
+}

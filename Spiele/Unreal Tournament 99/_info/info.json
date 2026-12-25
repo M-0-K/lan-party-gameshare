@@ -1,0 +1,67 @@
+{
+  "name": "Unreal Tournament (1999)",
+  "kurz": "Der Arena-Shooter schlechthin: Flak Cannon, Rocket Launcher und „M-M-Monster Kill“.",
+  "beschreibung": "Tempo, verrückte Waffen und legendäre Karten wie Facing Worlds. Neben Deathmatch und Capture the Flag gibt es Assault, wo ein Team eine Festung stürmt.\n\nLäuft auf jedem Rechner, und die Bots sind bis heute gut.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 16
+  },
+  "bezug": "gratis",
+  "installation": "setup",
+  "status": "server",
+  "jahr": 1999,
+  "runde": "10 bis 15 Minuten",
+  "groesse_mb": 1200,
+  "zuhause": [
+    "Über den Installer von OldUnreal holen. Er lädt das Spiel aus dem Internet, auf der Party geht das nicht mehr.",
+    "Absprechen, welche Patch-Version alle nehmen, zum Beispiel 469e."
+  ],
+  "einrichtung": [
+    "Spiel starten und unter Player Setup den Namen eintragen."
+  ],
+  "patches": [
+    {
+      "titel": "Patch 469b",
+      "datei": "OldUnreal-UTPatch469b-Windows.exe",
+      "version": "469b",
+      "quelle": "Setups/Unreal Tournament 99/OldUnreal-UTPatch469b-Windows.exe",
+      "schritte": [
+        "Nur für alte Installationen, damit alle auf demselben Stand sind.",
+        "Wer schon eine neuere 469-Version hat, lässt ihn weg."
+      ]
+    }
+  ],
+  "hosten": [
+    "`LAN-Server_starten.cmd` im Spielordner starten.",
+    "Oder im Spiel: Multiplayer, dann Start New Multiplayer Game.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Multiplayer, dann Find LAN Games."
+  ],
+  "ports": "UDP 7777",
+  "probleme": [
+    {
+      "problem": "Server erscheint nicht in der Liste",
+      "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ],
+  "links": [
+    {
+      "titel": "OldUnreal, kostenloser Installer",
+      "url": "https://www.oldunreal.com/"
+    },
+    {
+      "titel": "Alle Patches",
+      "url": "https://github.com/OldUnreal/UnrealTournamentPatches/releases"
+    }
+  ]
+}

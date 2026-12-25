@@ -1,0 +1,49 @@
+{
+  "name": "OpenRA",
+  "kurz": "Alarmstufe Rot, Tiberian Dawn und Dune 2000, modern aufpoliert.",
+  "beschreibung": "Basis bauen, Erz sammeln, Panzer losschicken. Drei Spiele in einem Paket, mit zeitgemäßer Steuerung und fairer Balance.\n\nFür schnelle Strategie-Runden, gegeneinander oder gemeinsam gegen Bots. Musik und Kampagnenvideos sind nicht dabei.",
+  "genre": [
+    "Strategie"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Koop",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 16
+  },
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "server",
+  "packen": true,
+  "runde": "20 bis 45 Minuten",
+  "einrichtung": [
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
+    "`RedAlert.exe`, `TiberianDawn.exe` oder `Dune2000.exe` starten. Die Spieldaten liegen bei, es wird nichts nachgeladen."
+  ],
+  "hosten": [
+    "Im Spielordner die passende Datei starten: `LAN-Server_Red-Alert.cmd`, `LAN-Server_Tiberian-Dawn.cmd` oder `LAN-Server_Dune-2000.cmd`.",
+    "Oder im Spiel: Multiplayer, dann Create.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Multiplayer öffnen, der Server erscheint in der Liste.",
+    "Sonst über Direct IP die Adresse eintragen."
+  ],
+  "ports": "TCP 1234 (Red Alert), 1235 (Tiberian Dawn), 1236 (Dune 2000)",
+  "probleme": [
+    {
+      "problem": "Beitreten klappt nicht",
+      "loesung": "Alle brauchen dieselbe Version. Am einfachsten nehmen alle die ZIP von hier."
+    }
+  ],
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://www.openra.net/"
+    }
+  ]
+}

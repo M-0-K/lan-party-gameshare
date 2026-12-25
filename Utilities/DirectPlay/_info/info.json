@@ -12,13 +12,16 @@
       "hinweis": "schaltet nur eine Windows-Funktion ein"
     }
   ],
-  "zuhause": [
-    "Am besten schon zu Hause einschalten, falls Windows dafür Dateien nachladen will."
-  ],
   "einrichtung": [
     "Datei herunterladen und doppelklicken.",
     "In der Windows-Abfrage „Ja“ klicken.",
     "Warten, bis „Fertig“ erscheint.",
     "Von Hand geht es auch: „Windows-Features aktivieren oder deaktivieren“, dann Legacykomponenten, DirectPlay."
+  ],
+  "probleme": [
+    {
+      "problem": "Windows findet die Dateien nicht",
+      "loesung": "Dann fehlen sie in deiner Installation. Am einfachsten zu Hause mit Internet über „Windows-Features aktivieren oder deaktivieren“ einschalten."
+    }
   ]
 }

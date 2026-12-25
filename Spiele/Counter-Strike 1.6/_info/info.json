@@ -1,0 +1,50 @@
+{
+  "name": "Counter-Strike 1.6",
+  "kurz": "Das Original. Terroristen gegen Spezialeinheit, eine Runde, ein Leben.",
+  "beschreibung": "Bombe legen oder entschärfen, Geiseln retten, zwischen den Runden Waffen kaufen. Wer stirbt, schaut bis zur nächsten Runde zu.\n\nGehört zu jeder LAN-Party und läuft auf allem, was einen Bildschirm hat.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Teams"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 32
+  },
+  "bezug": "kauf",
+  "installation": "steam",
+  "status": "server",
+  "plattform": "Steam",
+  "jahr": 2000,
+  "runde": "2 Minuten pro Runde",
+  "groesse_mb": 700,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/app/10/"
+    }
+  ],
+  "zuhause": [
+    "Bei Steam kaufen, installieren und einmal starten.",
+    "Steam in den Offlinemodus setzen und einmal ohne Internet testen."
+  ],
+  "einrichtung": [
+    "Spiel starten und unter Options den Namen eintragen."
+  ],
+  "hosten": [
+    "New Game wählen, Karte und Spielerzahl einstellen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Find Servers, dann der Reiter Lan.",
+    "Alternativ in der Konsole `connect IP-Adresse:27015` eingeben."
+  ],
+  "ports": "UDP 27015",
+  "probleme": [
+    {
+      "problem": "Beitreten wird abgelehnt",
+      "loesung": "Steam-Fassungen laufen nur mit Steam-Fassungen zusammen. Der Server muss dieselbe Ausgabe nutzen."
+    }
+  ]
+}

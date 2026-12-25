@@ -1,0 +1,50 @@
+{
+  "name": "Battlefield 1942",
+  "kurz": "Große Schlachten mit Panzern, Schiffen und Flugzeugen. Der erste Teil der Reihe.",
+  "beschreibung": "Zwei Teams kämpfen um Flaggenpunkte auf riesigen Karten. Fast alles, was herumsteht, lässt sich fahren oder fliegen.\n\nJe mehr mitspielen, desto besser. Für kleine Runden sind die Karten zu groß.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 64
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "startet",
+  "plattform": "CD",
+  "jahr": 2002,
+  "runde": "20 bis 30 Minuten",
+  "groesse_mb": 1500,
+  "zuhause": [
+    "Mit deinem eigenen Key installieren und auf Version 1.61 bringen, das ist der letzte offizielle Patch.",
+    "Einmal starten und die Auflösung einstellen."
+  ],
+  "einrichtung": [
+    "Von der eigenen CD installieren.",
+    "Spiel starten und ein Profil anlegen."
+  ],
+  "hosten": [
+    "Multiplayer, dann Create Game.",
+    "Internet und PunkBuster ausschalten.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Multiplayer, dann LAN. Server auswählen und beitreten."
+  ],
+  "ports": "UDP 14567",
+  "probleme": [
+    {
+      "problem": "Das Spiel hängt beim Start",
+      "loesung": "Rechtsklick auf `BF1942.exe`, Eigenschaften, Kompatibilität: Windows XP SP3 und „Als Administrator ausführen“ wählen."
+    },
+    {
+      "problem": "Server erscheint nicht in der Liste",
+      "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ]
+}

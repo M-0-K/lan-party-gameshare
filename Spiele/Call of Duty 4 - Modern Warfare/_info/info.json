@@ -1,0 +1,77 @@
+{
+  "name": "Call of Duty 4: Modern Warfare",
+  "kurz": "Moderne Gefechte mit Klassen und Abschussserien. Für viele der beste Teil der Reihe.",
+  "beschreibung": "Du stellst dir deine Ausrüstung selbst zusammen und schaltest im Match Luftschläge und Hubschrauber frei. Schnell, direkt und auch nach Jahren noch stark.\n\nMit vielen Leuten auf kleinen Karten wird es herrlich chaotisch.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 64
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "ungetestet",
+  "plattform": "Steam oder CD",
+  "jahr": 2007,
+  "runde": "10 bis 15 Minuten",
+  "groesse_mb": 8192,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/app/7940/"
+    }
+  ],
+  "zuhause": [
+    "Spiel mit deinem eigenen Key installieren.",
+    "Steam-Fassung: einmal online starten, dann Steam in den Offlinemodus setzen und ohne Internet testen."
+  ],
+  "einrichtung": [
+    "Spiel installieren.",
+    "CD-Fassung: beide Patches der Reihe nach installieren.",
+    "Mehrspieler einmal starten und Namen eintragen."
+  ],
+  "patches": [
+    {
+      "titel": "Patch 1.6",
+      "datei": "CoD4MW-1.6-PatchSetup.exe",
+      "version": "1.6",
+      "quelle": "Setups/Call of Duty 4 - Modern Warfare/Patches/CoD4MW-1.6-PatchSetup.exe",
+      "schritte": [
+        "Nur für die CD-Fassung. Zuerst diesen installieren."
+      ]
+    },
+    {
+      "titel": "Patch 1.7",
+      "datei": "CoD4MW-1.6-1.7-PatchSetup.exe",
+      "version": "1.7",
+      "quelle": "Setups/Call of Duty 4 - Modern Warfare/Patches/CoD4MW-1.6-1.7-PatchSetup.exe",
+      "schritte": [
+        "Erst nach Patch 1.6 installieren."
+      ]
+    }
+  ],
+  "hosten": [
+    "Multiplayer starten, dann Start New Server.",
+    "Bei Dedicated die Einstellung LAN wählen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Multiplayer starten, dann Join Game und als Quelle Local wählen.",
+    "Alternativ in der Konsole `/connect IP-Adresse` eingeben."
+  ],
+  "ports": "UDP 28960",
+  "braucht": [
+    "DirectX"
+  ],
+  "probleme": [
+    {
+      "problem": "Server erscheint nicht in der Liste",
+      "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Human Resource Machine",
+  "kurz": "Programmier-Rätsel im Büro: Du baust kleine Abläufe für deinen Angestellten.",
+  "beschreibung": "Mit einfachen Befehlen sortierst du Pakete von einem Band aufs andere. Am Anfang leicht, später richtig knifflig.\n\nKein LAN-Spiel, aber nett für ruhige Minuten.",
+  "genre": [
+    "Rätsel"
+  ],
+  "modus": [
+    "Einzelspieler"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 1
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "startet",
+  "plattform": "GOG",
+  "jahr": 2015,
+  "groesse_mb": 200,
+  "shop": [
+    {
+      "titel": "Bei GOG ansehen",
+      "url": "https://www.gog.com/en/game/human_resource_machine"
+    }
+  ],
+  "zuhause": [
+    "Bei GOG kaufen und den Offline-Installer laden. Er braucht keine Anmeldung."
+  ],
+  "einrichtung": [
+    "Installieren und starten."
+  ]
+}

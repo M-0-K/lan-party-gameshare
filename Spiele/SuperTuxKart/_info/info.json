@@ -1,0 +1,42 @@
+{
+  "name": "SuperTuxKart",
+  "kurz": "Kart-Rennen mit Pinguin, Bananen und Kuchen als Wurfgeschoss.",
+  "beschreibung": "Bunter Funracer im Stil von Mario Kart, mit Gegenständen, Abkürzungen und einem Kampfmodus.\n\nVersteht jeder sofort. Mit Gamepads auch im geteilten Bildschirm an einem PC.",
+  "genre": [
+    "Rennspiel",
+    "Partyspiel"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 8
+  },
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "server",
+  "packen": true,
+  "runde": "5 Minuten pro Rennen",
+  "einrichtung": [
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
+    "`SuperTuxKart_starten.cmd` starten. Der erste Start dauert etwas länger."
+  ],
+  "hosten": [
+    "`LAN-Server_starten.cmd` im Spielordner starten.",
+    "Oder im Spiel: Online, Local networking, dann Server erstellen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Online, dann Local networking und Server suchen."
+  ],
+  "ports": "UDP 2757 und 2759",
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://supertuxkart.net/"
+    }
+  ]
+}

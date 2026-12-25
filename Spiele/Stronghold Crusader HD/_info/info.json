@@ -1,0 +1,56 @@
+{
+  "name": "Stronghold Crusader HD",
+  "kurz": "Burg bauen, Wirtschaft am Laufen halten und den Nachbarn belagern.",
+  "beschreibung": "Du ziehst in der Wüste eine Burg hoch, versorgst dein Volk und schickst Belagerungsgerät los, während der Gegner schon an deiner Mauer steht. Extreme mit riesigen Armeen und der erste Teil sind auch dabei.\n\nLangsam im Aufbau, dafür mit großartigen Belagerungen.",
+  "genre": [
+    "Strategie",
+    "Aufbauspiel"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 8
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "startet",
+  "plattform": "GOG oder Steam",
+  "jahr": 2002,
+  "runde": "1 bis 2 Stunden",
+  "groesse_mb": 1800,
+  "shop": [
+    {
+      "titel": "Bei GOG ansehen",
+      "url": "https://www.gog.com/en/game/stronghold_crusader"
+    }
+  ],
+  "zuhause": [
+    "Kaufen und installieren. Der Offline-Installer von GOG braucht keine Anmeldung.",
+    "DirectPlay einschalten, siehe Utilities.",
+    "Vor dem Kauf: Die neue Definitive Edition hat laut Spielern keinen LAN-Modus."
+  ],
+  "einrichtung": [
+    "DirectPlay einschalten, einmal pro PC.",
+    "Spiel starten: Crusader, Extreme oder den ersten Teil."
+  ],
+  "hosten": [
+    "Mehrspieler, TCP/IP, dann Spiel erstellen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Mehrspieler, dann TCP/IP und die IP-Adresse des Hosts eingeben."
+  ],
+  "braucht": [
+    "DirectPlay"
+  ],
+  "probleme": [
+    {
+      "problem": "Absturz beim Öffnen des Mehrspielers",
+      "loesung": "Dann fehlt DirectPlay. Unter Utilities herunterladen und einschalten."
+    }
+  ]
+}

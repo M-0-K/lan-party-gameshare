@@ -1,0 +1,66 @@
+{
+  "name": "Star Wars: Battlefront II (2005)",
+  "kurz": "Große Sternenkriege-Schlachten, am Boden und im Weltraum, mit Jedi.",
+  "beschreibung": "Klonkrieger gegen Droiden oder Rebellen gegen Imperium. Wer gut spielt, darf als Held wie Vader oder Yoda aufs Feld. Dazu Raumschlachten, in denen ihr feindliche Schiffe entert.\n\nZugänglich, bunt und mit vielen Leuten großartig.",
+  "genre": [
+    "Shooter"
+  ],
+  "modus": [
+    "Teams",
+    "Koop",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 64
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "ungetestet",
+  "plattform": "Steam, GOG oder DVD",
+  "jahr": 2005,
+  "runde": "15 bis 20 Minuten",
+  "groesse_mb": 9000,
+  "shop": [
+    {
+      "titel": "Bei Steam ansehen",
+      "url": "https://store.steampowered.com/app/6060/"
+    },
+    {
+      "titel": "Bei GOG ansehen",
+      "url": "https://www.gog.com/en/game/star_wars_battlefront_ii"
+    }
+  ],
+  "zuhause": [
+    "Spiel mit deinem eigenen Key installieren. Steam- und GOG-Fassung laufen unter Windows 11 am problemlosesten.",
+    "Steam-Fassung: einmal online starten, dann Steam in den Offlinemodus setzen und ohne Internet testen."
+  ],
+  "einrichtung": [
+    "Spiel installieren, starten und ein Profil anlegen."
+  ],
+  "patches": [
+    {
+      "titel": "Patch 1.1",
+      "datei": "SWBF2-1.1-US-Patch.exe",
+      "version": "1.1",
+      "quelle": "Setups/Star Wars Battlefront II (2005)/Patches/SWBF2-1.1-US-Patch.exe",
+      "schritte": [
+        "Nur für alte DVD-Fassungen. Steam und GOG brauchen ihn nicht.",
+        "Erst ohne Patch probieren. Nur installieren, wenn die Versionen nicht zusammenpassen."
+      ]
+    }
+  ],
+  "hosten": [
+    "Multiplayer, LAN, dann Create.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Multiplayer, dann LAN. Server auswählen und beitreten."
+  ],
+  "probleme": [
+    {
+      "problem": "Server erscheint nicht in der Liste",
+      "loesung": "Meist sind es verschiedene Spielversionen oder die Firewall. Version vergleichen und private Netzwerke zulassen."
+    }
+  ]
+}

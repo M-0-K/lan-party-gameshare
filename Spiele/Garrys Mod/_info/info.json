@@ -15,12 +15,12 @@
     "min": 2,
     "max": 32
   },
-  "runde": "5 bis 15 Minuten",
-  "jahr": 2006,
   "bezug": "kauf",
-  "plattform": "Steam",
   "installation": "steam",
   "status": "ungetestet",
+  "plattform": "Steam",
+  "jahr": 2006,
+  "runde": "5 bis 15 Minuten",
   "groesse_mb": 5120,
   "shop": [
     {
@@ -31,11 +31,12 @@
   "zuhause": [
     "Bei Steam kaufen, installieren und einmal starten.",
     "Die abgesprochenen Modi und Karten im Workshop abonnieren und warten, bis alles geladen ist.",
-    "Steam in den Offlinemodus setzen und ohne Internet testen."
+    "Steam in den Offlinemodus setzen und einmal ohne Internet testen."
   ],
   "hosten": [
-    "Start New Game, rechts die Spielerzahl wählen und Local Server anhaken.",
-    "Modus unten rechts einstellen, dann die Karte starten."
+    "Start New Game, rechts eine Spielerzahl über 1 wählen und Local Server anhaken.",
+    "Modus unten rechts einstellen, dann die Karte starten.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
   ],
   "beitreten": [
     "Find Multiplayer Game öffnen und unter Local Network suchen.",

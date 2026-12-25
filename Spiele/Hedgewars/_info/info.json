@@ -1,0 +1,42 @@
+{
+  "name": "Hedgewars",
+  "kurz": "Igel mit Bazookas. Rundenbasierte Schlacht im Stil von Worms.",
+  "beschreibung": "Dein Igel-Team steht auf einer zerstörbaren Landschaft und darf reihum schießen, werfen und sprengen. Der Wind macht jeden Plan kaputt.\n\nAuch zu mehreren an einem PC spielbar und gut zum Zuschauen.",
+  "genre": [
+    "Rundenstrategie",
+    "Partyspiel"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 8
+  },
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "server",
+  "packen": true,
+  "runde": "15 bis 20 Minuten",
+  "einrichtung": [
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
+    "`hedgewars.exe` starten und ein Team anlegen."
+  ],
+  "hosten": [
+    "`LAN-Server_starten.cmd` im Spielordner starten. Nicht den Server aus dem Spielmenü nehmen, der findet unter Windows normale LAN-Adressen nicht.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Mehrspieler, dann LAN-Spiel.",
+    "Die IP-Adresse des Servers eintragen."
+  ],
+  "ports": "TCP 46631",
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://www.hedgewars.org/"
+    }
+  ]
+}

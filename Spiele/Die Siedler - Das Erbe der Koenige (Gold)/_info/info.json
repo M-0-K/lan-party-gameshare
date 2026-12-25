@@ -1,0 +1,59 @@
+{
+  "name": "Die Siedler: Das Erbe der Könige",
+  "kurz": "Dorf aufbauen, Helden führen, Gegner überrennen. Der fünfte Siedler-Teil.",
+  "beschreibung": "Näher an klassischer Echtzeitstrategie als die Vorgänger: Rohstoffe sammeln, Siedlung ausbauen, Armee aufstellen und mit Helden in die Schlacht.\n\nEher etwas für den ruhigen Abend, denn eine Partie dauert.",
+  "genre": [
+    "Strategie"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 6
+  },
+  "bezug": "kauf",
+  "installation": "setup",
+  "status": "startet",
+  "plattform": "CD oder Ubisoft",
+  "jahr": 2004,
+  "runde": "1 bis 2 Stunden",
+  "groesse_mb": 3000,
+  "shop": [
+    {
+      "titel": "History Edition bei Steam",
+      "url": "https://store.steampowered.com/app/965300/"
+    }
+  ],
+  "zuhause": [
+    "Mit deiner eigenen Fassung installieren.",
+    "Absprechen, welche Ausgabe alle nehmen. Gold-Ausgabe und History Edition sind verschiedene Versionen."
+  ],
+  "einrichtung": [
+    "Spiel installieren und einmal bis ins Hauptmenü starten."
+  ],
+  "hosten": [
+    "Mehrspieler, LAN, dann Spiel erstellen.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Mehrspieler, dann LAN. Alle brauchen dieselbe Version und dasselbe Add-on."
+  ],
+  "probleme": [
+    {
+      "problem": "Die alte Fassung stürzt beim Start ab",
+      "loesung": "Seit Windows 10 ein bekanntes Problem. Der S5Updater der Siedler-Community behebt es mit dem Punkt „Windows 10 fix“."
+    }
+  ],
+  "links": [
+    {
+      "titel": "S5Updater",
+      "url": "https://github.com/mcb5637/S5Updater/releases/latest"
+    },
+    {
+      "titel": "Mehrspieler-Hilfe der Community",
+      "url": "https://dedk.de/wiki/doku.php?id=multiplayer:help"
+    }
+  ]
+}

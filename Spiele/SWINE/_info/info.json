@@ -1,0 +1,48 @@
+{
+  "name": "S.W.I.N.E.",
+  "kurz": "Schweine gegen Hasen, mit Panzern. Echtzeitstrategie ohne Basisbau.",
+  "beschreibung": "Du führst eine kleine Truppe, die Erfahrung sammelt, und musst sie mit Sprit und Munition versorgen. Klingt albern, spielt sich erstaunlich taktisch.\n\nGut für Strategie-Fans, die keine Lust auf langes Aufbauen haben.",
+  "genre": [
+    "Strategie"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 2,
+    "max": 8
+  },
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "startet",
+  "packen": true,
+  "jahr": 2001,
+  "runde": "30 Minuten",
+  "einrichtung": [
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
+    "`swine.exe` starten."
+  ],
+  "hosten": [
+    "Multiplayer, LAN, dann Create.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Multiplayer, dann LAN."
+  ],
+  "braucht": [
+    "DirectPlay"
+  ],
+  "probleme": [
+    {
+      "problem": "Es hängt bei den Zwischensequenzen",
+      "loesung": "`swine video playback off mode.bat` starten. Das überspringt die Videos, die sonst den DivX-Codec brauchen."
+    }
+  ],
+  "links": [
+    {
+      "titel": "HD-Neuauflage bei GOG",
+      "url": "https://www.gog.com/en/game/swine_hd_remaster"
+    }
+  ]
+}

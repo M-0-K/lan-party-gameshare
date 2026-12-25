@@ -1,0 +1,45 @@
+{
+  "name": "Armagetron Advanced",
+  "kurz": "Lichtrad-Duelle wie in Tron: Wer gegen eine Wand fährt, ist raus.",
+  "beschreibung": "Jedes Motorrad zieht eine Wand hinter sich her. Du schneidest den anderen den Weg ab und drückst dich selbst im letzten Moment durch die Lücke.\n\nIn zehn Sekunden erklärt und winzig. Ideal, wenn noch nicht alle fertig installiert haben.",
+  "genre": [
+    "Geschicklichkeit"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 16
+  },
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "startet",
+  "packen": true,
+  "runde": "1 bis 2 Minuten",
+  "einrichtung": [
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
+    "`armagetronad.exe` starten."
+  ],
+  "hosten": [
+    "Play Game, Multiplayer, LAN Game, dann Host Game.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Play Game, Multiplayer, LAN Game. Der Server erscheint in der Liste."
+  ],
+  "probleme": [
+    {
+      "problem": "Beitreten klappt nicht",
+      "loesung": "Alle brauchen dieselbe Version. Am einfachsten nehmen alle die ZIP von hier."
+    }
+  ],
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://www.armagetronad.org/"
+    }
+  ]
+}

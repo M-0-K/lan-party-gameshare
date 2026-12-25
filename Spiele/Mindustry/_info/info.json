@@ -1,0 +1,43 @@
+{
+  "name": "Mindustry",
+  "kurz": "Fabrik bauen und gleichzeitig verteidigen. Tower Defense trifft Fließband.",
+  "beschreibung": "Ihr fördert Rohstoffe, baut Förderbänder und füttert damit eure Geschütztürme, bevor die nächste Welle kommt. Gemeinsam oder gegeneinander.\n\nZu mehreren sehr entspannt, weil jeder jederzeit ein- und aussteigen kann.",
+  "genre": [
+    "Strategie",
+    "Aufbauspiel"
+  ],
+  "modus": [
+    "Koop",
+    "Gegeneinander",
+    "Teams"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 16
+  },
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "server",
+  "packen": true,
+  "jahr": 2017,
+  "runde": "30 bis 60 Minuten",
+  "einrichtung": [
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
+    "`Mindustry_starten.cmd` starten. Java liegt bei und muss nicht installiert werden."
+  ],
+  "hosten": [
+    "Im Ordner `LAN-Server` die `LAN-Server_starten.cmd` starten.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Spielen, dann Spiel beitreten. Der Server sollte unter den lokalen Servern stehen.",
+    "Sonst die IP-Adresse von Hand hinzufügen."
+  ],
+  "ports": "TCP und UDP 6567",
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://mindustrygame.github.io/"
+    }
+  ]
+}

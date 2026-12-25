@@ -1,0 +1,41 @@
+{
+  "name": "Scorched 3D",
+  "kurz": "Panzer-Artillerie in 3D: Winkel, Kraft, Feuer, und der halbe Berg ist weg.",
+  "beschreibung": "Alle stehen auf einer Insel und schießen reihum oder gleichzeitig aufeinander. Zwischen den Runden kaufst du immer absurdere Waffen.\n\nErinnert an Scorched Earth. Kaum Reaktion nötig, dafür viel Schadenfreude.",
+  "genre": [
+    "Rundenstrategie",
+    "Partyspiel"
+  ],
+  "modus": [
+    "Gegeneinander",
+    "Teams",
+    "Mit Bots"
+  ],
+  "spieler": {
+    "min": 1,
+    "max": 24
+  },
+  "bezug": "gratis",
+  "installation": "keine",
+  "status": "server",
+  "packen": true,
+  "runde": "20 bis 30 Minuten",
+  "einrichtung": [
+    "ZIP herunterladen und ganz entpacken, nicht direkt aus der ZIP starten.",
+    "`scorched.exe` starten."
+  ],
+  "hosten": [
+    "`LAN-Server_starten.cmd` im Spielordner starten. Der Start dauert etwa 30 Sekunden.",
+    "Fragt die Firewall: nur private Netzwerke zulassen."
+  ],
+  "beitreten": [
+    "Join LAN Game wählen und den Server anklicken."
+  ],
+  "ports": "TCP 27270, UDP 27271",
+  "links": [
+    {
+      "titel": "Offizielle Seite",
+      "url": "https://scorched3d.sourceforge.io/"
+    }
+  ]
+}
