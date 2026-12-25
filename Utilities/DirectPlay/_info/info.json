@@ -9,7 +9,8 @@
     {
       "titel": "DirectPlay einschalten",
       "datei": "DirectPlay_einschalten.cmd",
-      "hinweis": "schaltet nur eine Windows-Funktion ein"
+      "hinweis": "schaltet nur eine Windows-Funktion ein",
+      "online": true
     }
   ],
   "einrichtung": [

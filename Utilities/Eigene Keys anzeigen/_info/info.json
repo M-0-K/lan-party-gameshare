@@ -9,7 +9,8 @@
     {
       "titel": "Skript für Windows",
       "datei": "Eigene_Keys_anzeigen.cmd",
-      "hinweis": "liest nur, speichert und sendet nichts"
+      "hinweis": "liest nur, speichert und sendet nichts",
+      "online": true
     }
   ],
   "einrichtung": [

@@ -374,6 +374,26 @@ func oeffentlich(wurzel string, mitDownloads bool, f func(rel string) error) err
 	})
 }
 
+// infoseite listet alles für Infoseite und Vorab-Paket: Website, Bilder und eigene Skripte.
+func infoseite(wurzel string, f func(rel string) error) error {
+	if err := oeffentlich(wurzel, false, f); err != nil {
+		return err
+	}
+	k, _ := leseKatalog(wurzel)
+	for art, liste := range map[string][]Eintrag{ordnerSpiele: k.Spiele, ordnerUtilities: k.Utilities} {
+		for _, e := range liste {
+			for _, d := range e.Downloads {
+				if d.Online && d.Pfad != "" {
+					if err := f(filepath.Join(art, e.ID, ordnerInfo, "dateien", d.Datei)); err != nil {
+						return err
+					}
+				}
+			}
+		}
+	}
+	return nil
+}
+
 func stick(wurzel, ziel string) error {
 	if st, err := os.Stat(ziel); err != nil || !st.IsDir() {
 		return fmt.Errorf("Ziel %q gibt es nicht, zum Beispiel E:\\ angeben", ziel)
@@ -448,7 +468,7 @@ func vorab(wurzel string) error {
 	}
 	defer f.Close()
 	z := zip.NewWriter(f)
-	err = oeffentlich(wurzel, false, func(rel string) error {
+	err = infoseite(wurzel, func(rel string) error {
 		b, err := os.ReadFile(filepath.Join(wurzel, rel))
 		if err != nil {
 			return err
@@ -483,7 +503,7 @@ func seite(wurzel, ziel string) error {
 	if err := schreibeKatalog(wurzel, k); err != nil {
 		return err
 	}
-	err := oeffentlich(wurzel, false, func(rel string) error {
+	err := infoseite(wurzel, func(rel string) error {
 		return kopiere(filepath.Join(wurzel, rel), filepath.Join(ziel, rel))
 	})
 	if err != nil {

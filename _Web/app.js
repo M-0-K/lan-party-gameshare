@@ -113,7 +113,7 @@
   // ---------- Downloads ----------
   function datei(d, haupt) {
     const info = [d.version ? 'Version ' + d.version : '', groesse(d.bytes), d.hinweis].filter(Boolean).map(esc).join(', ');
-    const link = d.pfad && !VORAB ? `<a class="knopf${haupt ? ' haupt' : ''}" href="${esc(d.pfad)}" download>Herunterladen</a>`
+    const link = d.pfad && (!VORAB || d.online) ? `<a class="knopf${haupt ? ' haupt' : ''}" href="${esc(d.pfad)}" download>Herunterladen</a>`
       : web(d.url) ? `<a class="knopf" href="${web(d.url)}" target="_blank" rel="noopener">Von der Originalseite laden</a>`
       : VORAB ? '<small>Gibt es auf der Party vom Server.</small>'
       : '<small class="fehlt">Diese Datei fehlt noch auf dem Server.</small>';

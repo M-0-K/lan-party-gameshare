@@ -228,11 +228,14 @@ func TestSeite(t *testing.T) {
 	if err := bauen(w); err != nil {
 		t.Fatal(err)
 	}
+	lege(t, w, "Utilities/U/_info/info.json", `{"name":"U","bezug":"gratis","downloads":[{"titel":"1","datei":"a.cmd","online":true},{"titel":"2","datei":"b.exe"}]}`)
+	lege(t, w, "Utilities/U/_info/dateien/a.cmd", "echo")
+	lege(t, w, "Utilities/U/_info/dateien/b.exe", "MZ")
 	z := filepath.Join(w, "public")
 	if err := seite(w, z); err != nil {
 		t.Fatal(err)
 	}
-	for p, soll := range map[string]bool{"index.html": true, "_Web/spiele.js": true, "Spiele/A/_info/bild.png": true,
+	for p, soll := range map[string]bool{"index.html": true, "_Web/spiele.js": true, "Utilities/U/_info/dateien/a.cmd": true, "Utilities/U/_info/dateien/b.exe": false, "Spiele/A/_info/bild.png": true,
 		"Spiele/A/_info/dateien": false, "Downloads": false, "Spiele/A/spiel.exe": false, "einstellungen.json": false} {
 		if _, err := os.Stat(filepath.Join(z, p)); (err == nil) != soll {
 			t.Errorf("%s vorhanden=%v", p, err == nil)

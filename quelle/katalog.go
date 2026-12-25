@@ -28,6 +28,8 @@ type Datei struct {
 	Hinweis  string   `json:"hinweis,omitempty"`
 	Version  string   `json:"version,omitempty"`
 	Schritte []string `json:"schritte,omitempty"`
+	// Online: kleine eigene Skripte, die auch auf der Infoseite und im Vorab-Paket liegen.
+	Online bool `json:"online,omitempty"`
 	// Ohne nennt Dateien oder Ordner, die nicht ins Paket sollen, zum Beispiel "*.jpg".
 	Ohne []string `json:"ohne,omitempty"`
 	// vom Programm gesetzt
@@ -154,6 +156,11 @@ func leseInfo(pfad string) (Eintrag, error) {
 	for _, d := range e.Downloads {
 		if e.Bezug != "gratis" && d.Quelle != "" {
 			return e, errors.New(`"quelle" unter "downloads" geht nur bei "bezug": "gratis"`)
+		}
+	}
+	for _, d := range slices.Concat(e.Downloads, e.Patches, e.FuerBesitzer) {
+		if d.Online && (e.Bezug != "gratis" || d.Quelle != "" || !strings.HasSuffix(strings.ToLower(d.Datei), ".cmd")) {
+			return e, errors.New(`"online" geht nur für eigene .cmd-Skripte bei "bezug": "gratis"`)
 		}
 	}
 	if e.Bezug != "kauf" && len(e.FuerBesitzer) > 0 {
