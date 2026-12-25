@@ -14,7 +14,7 @@
   const groesse = b => !b ? '' : b >= 2 ** 30 ? (b / 2 ** 30).toFixed(1).replace('.', ',') + ' GB' : b >= 2 ** 20 ? Math.round(b / 2 ** 20) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
   const spieler = s => !s.spieler ? '' : s.spieler.min === s.spieler.max ? s.spieler.max + ' Spieler' : s.spieler.min + ' bis ' + s.spieler.max + ' Spieler';
   const INSTALL = { keine: 'Nur entpacken', setup: 'Muss installiert werden', steam: 'Über Steam' };
-  const STATUS = { getestet: 'Im LAN getestet', startet: 'Startet, im LAN noch nicht getestet', ungetestet: 'Noch nicht getestet' };
+  const STATUS = { getestet: 'Im LAN getestet', server: 'Startet, LAN-Server antwortet. Mit mehreren PCs noch nicht getestet', startet: 'Startet, im LAN noch nicht getestet', ungetestet: 'Noch nicht getestet' };
   const HERZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3z"/></svg>';
 
   const FARBEN = ['#8c3b2e', '#2d5f73', '#6b5a1e', '#4d6b3c', '#70405f', '#3f5188', '#8a4a17', '#2f6a5c'];
@@ -104,7 +104,7 @@
     $('#anzahl').textContent = aktiv ? `${l.length} von ${K.spiele.length} Spielen` : `${l.length} Spiele`;
     $('#reset').hidden = !aktiv;
     $('.kacheln').innerHTML = l.map(e => {
-      const f = [spieler(e), groesse(e.bytes), e.bezug === 'gratis' ? '<span class="gratis">Gratis</span>' : esc(e.plattform || 'Kaufspiel')].filter(Boolean).join(', ');
+      const f = [spieler(e), groesse(e.bytes), e.bezug === 'gratis' ? '<span class="gratis">Gratis</span>' : e.bezug === 'unklar' ? '' : esc(e.plattform || 'Kaufspiel')].filter(Boolean).join(', ');
       return `<article class="kachel"><a href="#/spiel/${encodeURIComponent(e.id)}">${cover(e)}<div class="text"><h2>${esc(e.name)}</h2><p>${esc(e.kurz)}</p><div class="fakten">${f}</div></div></a>${stand ? `<div class="aktionen">${knoepfe(e)}</div>` : ''}</article>`;
     }).join('') || `<p class="leer-hinweis">${K.spiele.length ? 'Kein Spiel passt zu diesen Filtern.' : 'Noch keine Spiele eingetragen.'}</p>`;
     zahlen();
@@ -126,7 +126,7 @@
     if (!e) { inhalt.innerHTML = '<h1>Dieses Spiel gibt es hier nicht</h1><p><a href="#/">Zur Übersicht</a></p>'; return; }
     document.title = e.name + ' – ' + K.titel;
     const fakten = [['Spieler', spieler(e)], ['Eine Runde', e.runde], ['Spielart', (e.modus || []).join(', ')], ['Genre', (e.genre || []).join(', ')], ['Jahr', e.jahr], ['Größe', groesse(e.bytes)],
-      ['Installation', INSTALL[e.installation] || e.installation], ['Kosten', e.bezug === 'gratis' ? 'Gratis' : 'Eigene Kopie nötig' + (e.plattform ? ' (' + e.plattform + ')' : '')], ['Stand', STATUS[e.status] || e.status]]
+      ['Installation', INSTALL[e.installation] || e.installation], ['Kosten', e.bezug === 'gratis' ? 'Gratis' : e.bezug === 'unklar' ? 'Noch nicht geklärt' : 'Eigene Kopie nötig' + (e.plattform ? ' (' + e.plattform + ')' : '')], ['Stand', STATUS[e.status] || e.status]]
       .filter(x => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
     const braucht = (e.braucht || []).map(b => K.utilities.find(u => u.id === b)).filter(Boolean);
     const kauf = e.bezug === 'kauf' ? `<p>Dieses Spiel muss jeder selbst besitzen, deshalb gibt es hier keinen Download.</p>${(e.shop || []).filter(l => web(l.url)).map(l => `<a class="knopf" href="${web(l.url)}" target="_blank" rel="noopener">${esc(l.titel)}</a>`).join(' ')}` : '';

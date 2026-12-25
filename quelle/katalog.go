@@ -22,6 +22,7 @@ type Link struct {
 type Datei struct {
 	Titel    string   `json:"titel"`
 	Datei    string   `json:"datei,omitempty"`
+	Quelle   string   `json:"quelle,omitempty"` // Datei oder Ordner in der Sammlung, "bauen" kopiert oder packt sie
 	URL      string   `json:"url,omitempty"`
 	Hinweis  string   `json:"hinweis,omitempty"`
 	Version  string   `json:"version,omitempty"`
@@ -131,15 +132,33 @@ func leseInfo(pfad string) (Eintrag, error) {
 	if e.Name == "" {
 		return e, errors.New(`"name" fehlt`)
 	}
-	if e.Bezug != "gratis" && e.Bezug != "kauf" {
-		return e, errors.New(`"bezug" muss "gratis" oder "kauf" sein`)
+	if e.Bezug != "gratis" && e.Bezug != "kauf" && e.Bezug != "unklar" {
+		return e, errors.New(`"bezug" muss "gratis", "kauf" oder "unklar" sein`)
 	}
-	if e.Bezug == "kauf" && e.Packen {
+	if e.Bezug != "gratis" && e.Packen {
 		return e, errors.New(`"packen" geht nur bei "bezug": "gratis"`)
+	}
+	for _, d := range e.Downloads {
+		if e.Bezug != "gratis" && d.Quelle != "" {
+			return e, errors.New(`"quelle" unter "downloads" geht nur bei "bezug": "gratis"`)
+		}
+	}
+	for _, d := range append(append([]Datei{}, e.Downloads...), e.Patches...) {
+		if d.Quelle != "" && !quelleErlaubt(d.Quelle) {
+			return e, fmt.Errorf(`"quelle" %q muss unter Setups/, Spiele/ oder _Werkzeuge/ liegen`, d.Quelle)
+		}
 	}
 	// Diese Felder setzt nur das Programm.
 	e.ID, e.Cover, e.Bilder, e.Bytes = "", "", nil, 0
 	return e, nil
+}
+
+func quelleErlaubt(q string) bool {
+	if strings.Contains(q, `\`) || !filepath.IsLocal(filepath.FromSlash(q)) {
+		return false
+	}
+	oben, rest, _ := strings.Cut(filepath.ToSlash(filepath.Clean(filepath.FromSlash(q))), "/")
+	return rest != "" && (oben == "Setups" || oben == ordnerSpiele || oben == "_Werkzeuge")
 }
 
 func pruefeDateien(liste []Datei, art, id, info string) (warn []string) {

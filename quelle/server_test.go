@@ -137,6 +137,31 @@ func TestAbstimmung(t *testing.T) {
 	}
 }
 
+func TestQuelle(t *testing.T) {
+	w := aufbau(t)
+	lege(t, w, "Setups/K/p.exe", "patch")
+	lege(t, w, "Setups/K/Patches/1/a.exe", "a")
+	lege(t, w, "Spiele/Kauf/_info/info.json", `{"name":"K","bezug":"kauf","patches":[
+		{"titel":"1","datei":"p.exe","quelle":"Setups/K/p.exe"},{"titel":"2","datei":"alle.zip","quelle":"Setups/K/Patches"}]}`)
+	lege(t, w, "Spiele/Raus/_info/info.json", `{"name":"R","bezug":"gratis","downloads":[{"titel":"1","datei":"g.exe","quelle":"Aussortiert/geheim.exe"}]}`)
+	lege(t, w, "Spiele/Hoch/_info/info.json", `{"name":"R","bezug":"gratis","downloads":[{"titel":"1","datei":"g.exe","quelle":"Setups/../einstellungen.json"}]}`)
+	lege(t, w, "Spiele/Kopie/_info/info.json", `{"name":"R","bezug":"kauf","downloads":[{"titel":"1","datei":"g.exe","quelle":"Setups/K/p.exe"}]}`)
+	if err := bauen(w); err != nil {
+		t.Fatal(err)
+	}
+	k, _ := leseKatalog(w)
+	for _, e := range k.Spiele {
+		switch e.ID {
+		case "Kauf":
+			if e.Patches[0].Bytes != 5 || e.Patches[1].Pfad == "" {
+				t.Error(e.Patches)
+			}
+		case "Raus", "Hoch", "Kopie":
+			t.Error(e.ID, "hätte abgelehnt werden müssen")
+		}
+	}
+}
+
 func TestSeite(t *testing.T) {
 	w := aufbau(t)
 	if err := bauen(w); err != nil {

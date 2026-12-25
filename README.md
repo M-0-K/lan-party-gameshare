@@ -34,11 +34,12 @@ Push auf `main` die Seite neu. Mit einem kostenlosen GitHub-Konto geht das nur i
 
 Wichtige Felder:
 
-- `bezug`: `gratis` oder `kauf`. Kaufspiele werden nie gepackt oder angeboten.
+- `bezug`: `gratis`, `kauf` oder `unklar` (Lizenz noch nicht geklärt). Nur Gratis-Spiele werden gepackt und angeboten.
 - `packen`: `true` baut aus dem Spielordner eine ZIP.
 - `installation`: `keine`, `setup` oder `steam`
-- `status`: `getestet`, `startet` oder `ungetestet`
-- `downloads`, `patches`: `datei` liegt in `_info\dateien\`. Mit `url` lädt das Programm sie selbst.
+- `status`: `getestet` (Partie mit mehreren PCs), `server` (LAN-Server antwortet), `startet` oder `ungetestet`
+- `downloads`, `patches`: `datei` liegt in `_info\dateien\`. Mit `url` lädt das Programm sie selbst,
+  mit `quelle` holt es sie aus der Sammlung, zum Beispiel `Setups/Spiel/Patches`. Ordner werden gepackt.
 - `braucht`: Ordnernamen aus `Utilities`
 
 Utilities funktionieren genauso, nur im Ordner `Utilities`.

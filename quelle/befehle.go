@@ -123,7 +123,10 @@ func bauen(wurzel string) error {
 	leseJSON(pfad, &pakete)
 	k, _ := leseKatalog(wurzel)
 	soll := map[string]bool{}
-	fehler := 0
+	fehler := holeQuellen(wurzel, k, pakete)
+	if err := schreibeJSON(pfad, pakete); err != nil {
+		return err
+	}
 	pack := func(art string, liste []Eintrag) error {
 		for _, e := range liste {
 			if !e.Packen {
@@ -173,7 +176,7 @@ func bauen(wurzel string) error {
 	zeigeWarnungen(warn)
 	// ZIPs, die kein Eintrag mehr anbietet, nur melden, nicht löschen.
 	for key := range pakete {
-		if _, id, _ := strings.Cut(key, "/"); !soll[key] {
+		if _, id, _ := strings.Cut(key, "/"); !soll[key] && !strings.HasPrefix(key, "quelle:") {
 			if _, err := os.Stat(filepath.Join(wurzel, ordnerDownloads, id+".zip")); err == nil {
 				fmt.Printf("  ! Downloads/%s.zip gehört zu keinem Eintrag mehr und kann weg\n", id)
 			}
@@ -181,9 +184,53 @@ func bauen(wurzel string) error {
 	}
 	fmt.Printf("%d Spiele und %d Utilities eingetragen.\n", len(k.Spiele), len(k.Utilities))
 	if fehler > 0 {
-		return fmt.Errorf("%d ZIPs konnten nicht gebaut werden", fehler)
+		return fmt.Errorf("%d Dateien konnten nicht gebaut werden", fehler)
 	}
 	return nil
+}
+
+// holeQuellen legt Dateien mit "quelle" nach _info/dateien, Ordner werden gepackt.
+func holeQuellen(wurzel string, k Katalog, pakete map[string]Paket) (fehler int) {
+	hole := func(art string, liste []Eintrag) {
+		for _, e := range liste {
+			for _, d := range append(append([]Datei{}, e.Downloads...), e.Patches...) {
+				if d.Quelle == "" || d.Datei == "" {
+					continue
+				}
+				von := filepath.Join(wurzel, filepath.FromSlash(d.Quelle))
+				nach := filepath.Join(wurzel, art, e.ID, ordnerInfo, "dateien", d.Datei)
+				key := "quelle:" + art + "/" + e.ID + "/" + d.Datei
+				st, err := os.Stat(von)
+				if err != nil {
+					continue // fehlt, meldet pruefeDateien
+				}
+				stand := fmt.Sprintf("%d|%d", st.Size(), st.ModTime().Unix())
+				if st.IsDir() {
+					stand, _, err = fingerabdruck(von)
+				}
+				if _, e := os.Stat(nach); err == nil && e == nil && pakete[key].Stand == stand {
+					continue
+				}
+				if err == nil {
+					fmt.Printf("  hole %s\n", d.Quelle)
+					if st.IsDir() {
+						_, err = packe(von, nach, filepath.Base(von))
+					} else {
+						err = kopiere(von, nach)
+					}
+				}
+				if err != nil {
+					fmt.Printf("  ! %s: %v\n", d.Quelle, err)
+					fehler++
+					continue
+				}
+				pakete[key] = Paket{Stand: stand}
+			}
+		}
+	}
+	hole(ordnerSpiele, k.Spiele)
+	hole(ordnerUtilities, k.Utilities)
+	return
 }
 
 func laden(wurzel string) error {
