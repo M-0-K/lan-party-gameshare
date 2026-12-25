@@ -169,7 +169,8 @@ func TestQuelle(t *testing.T) {
 
 func TestBesitzer(t *testing.T) {
 	w := aufbau(t)
-	for _, f := range []string{"setup.exe", "data/keyboard.cfg", "CD-Key.txt", "key.jpg", "x.nfo", "Crack/x.exe", "roc.w3k", "bild.jpg", "data/bild.jpg"} {
+	for _, f := range []string{"setup.exe", "data/keyboard.cfg", "CD-Key.txt", "key.jpg", "x.nfo", "Crack/x.exe", "roc.w3k", "bild.jpg", "data/bild.jpg",
+		"fx/key.wav", "gm/cracks.gm1", "gfx/key_a.tgx", "Crack/key.wav"} {
 		lege(t, w, "Setups/K/"+f, "x")
 	}
 	lege(t, w, "Spiele/Kauf/_info/info.json", `{"name":"K","bezug":"kauf","fuer_besitzer":[{"titel":"K","datei":"K.zip","quelle":"Setups/K","ohne":["*.jpg"]}]}`)
@@ -186,7 +187,7 @@ func TestBesitzer(t *testing.T) {
 	for _, f := range z.File {
 		n = append(n, f.Name)
 	}
-	if strings.Join(n, " ") != "K/data/bild.jpg K/data/keyboard.cfg K/setup.exe" {
+	if strings.Join(n, " ") != "K/data/bild.jpg K/data/keyboard.cfg K/fx/key.wav K/gfx/key_a.tgx K/gm/cracks.gm1 K/setup.exe" {
 		t.Error(n)
 	}
 	s, _ := neuerServer(w)

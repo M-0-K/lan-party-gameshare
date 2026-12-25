@@ -54,9 +54,13 @@ type auslassen func(rel string) bool
 // Keys und Cracks kommen nie in ein Paket. *.w3k sind die Keys von Warcraft III, in *.nfo stehen oft Seriennummern.
 var heikel = regexp.MustCompile(`(?i)crack|keygen|serial|unpacked|(^|[^a-z])(cd[ _.-]?)?keys?([^a-z]|$)|\.(w3k|nfo|diz)$`)
 
+// Ton und Grafik in den Formaten der Spiele heißen oft so (cracks.gm1, key.wav), sind aber keine Keys.
+// Fotos wie jpg oder png fehlen hier absichtlich, darauf kann ein Key zu sehen sein.
+var spieldaten = regexp.MustCompile(`(?i)\.(wav|gm1|tgx)$`)
+
 func fuerBesitzer(d Datei) auslassen {
 	return func(rel string) bool {
-		if heikel.MatchString(filepath.Base(rel)) {
+		if name := filepath.Base(rel); heikel.MatchString(name) && !spieldaten.MatchString(name) {
 			return true
 		}
 		for _, m := range d.Ohne {
