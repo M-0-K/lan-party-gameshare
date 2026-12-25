@@ -82,6 +82,9 @@ code{font:.92em Consolas,"Cascadia Mono",monospace;background:var(--flaeche2);pa
 .datei .name{font-weight:600}
 .datei small{display:block;color:var(--leise);font-size:.88rem;margin-bottom:.5rem}
 .datei .fehlt{color:var(--rot)}
+#besitz{margin-bottom:1.25rem}
+#besitz:empty{display:none}
+#besitz>.knopf{margin-top:.25rem}
 .schlicht{list-style:none;padding:0}
 .schlicht li{padding:0}
 

@@ -10,7 +10,10 @@ import (
 	"io/fs"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"strings"
 	"time"
 )
@@ -29,10 +32,10 @@ func zeigeWarnungen(w []string) {
 }
 
 // fingerabdruck ändert sich, sobald eine Datei dazukommt, wegfällt oder neu ist.
-func fingerabdruck(ordner string) (string, int64, error) {
+func fingerabdruck(ordner string, ohne auslassen) (string, int64, error) {
 	h := sha256.New()
 	var summe int64
-	err := laufe(ordner, func(rel string, d fs.DirEntry) error {
+	err := laufe(ordner, ohne, func(rel string, d fs.DirEntry) error {
 		i, err := d.Info()
 		if err != nil {
 			return err
@@ -44,26 +47,45 @@ func fingerabdruck(ordner string) (string, int64, error) {
 	return hex.EncodeToString(h.Sum(nil)), summe, err
 }
 
-func laufe(ordner string, f func(rel string, d fs.DirEntry) error) error {
+type auslassen func(rel string) bool
+
+// Keys und Cracks kommen nie in ein Paket für Besitzer. *.w3k sind die Keys von Warcraft III.
+var heikel = regexp.MustCompile(`(?i)crack|keygen|serial|unpacked|(^|[^a-z])(cd[ _.-]?)?keys?([^a-z]|$)|\.w3k$`)
+
+func fuerBesitzer(d Datei) auslassen {
+	return func(rel string) bool {
+		if heikel.MatchString(filepath.Base(rel)) {
+			return true
+		}
+		for _, m := range d.Ohne {
+			if ok, _ := path.Match(strings.ToLower(m), strings.ToLower(filepath.ToSlash(rel))); ok {
+				return true
+			}
+		}
+		return false
+	}
+}
+
+func laufe(ordner string, ohne auslassen, f func(rel string, d fs.DirEntry) error) error {
 	return filepath.WalkDir(ordner, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
 		rel, _ := filepath.Rel(ordner, p)
 		if d.IsDir() {
-			if rel == ordnerInfo {
+			if rel == ordnerInfo || rel != "." && ohne != nil && ohne(rel) {
 				return filepath.SkipDir
 			}
 			return nil
 		}
-		if !d.Type().IsRegular() {
+		if !d.Type().IsRegular() || ohne != nil && ohne(rel) {
 			return nil
 		}
 		return f(rel, d)
 	})
 }
 
-func packe(quelle, ziel, oben string) (int64, error) {
+func packe(quelle, ziel, oben string, ohne auslassen) (int64, error) {
 	if err := os.MkdirAll(filepath.Dir(ziel), 0o755); err != nil {
 		return 0, err
 	}
@@ -75,7 +97,7 @@ func packe(quelle, ziel, oben string) (int64, error) {
 	defer os.Remove(tmp)
 	defer f.Close()
 	z := zip.NewWriter(f)
-	err = laufe(quelle, func(rel string, d fs.DirEntry) error {
+	err = laufe(quelle, ohne, func(rel string, d fs.DirEntry) error {
 		i, err := d.Info()
 		if err != nil {
 			return err
@@ -136,7 +158,7 @@ func bauen(wurzel string) error {
 			soll[key] = true
 			quelle := filepath.Join(wurzel, art, e.ID)
 			ziel := filepath.Join(wurzel, ordnerDownloads, e.ID+".zip")
-			stand, groesse, err := fingerabdruck(quelle)
+			stand, groesse, err := fingerabdruck(quelle, nil)
 			if err != nil {
 				fmt.Printf("  ! %s: %v\n", e.ID, err)
 				fehler++
@@ -150,7 +172,7 @@ func bauen(wurzel string) error {
 				continue
 			}
 			fmt.Printf("  packe %s (%s) ...\n", e.Name, mb(groesse))
-			n, err := packe(quelle, ziel, e.ID)
+			n, err := packe(quelle, ziel, e.ID, nil)
 			if err != nil {
 				fmt.Printf("  ! %s: %v\n", e.ID, err)
 				fehler++
@@ -193,12 +215,20 @@ func bauen(wurzel string) error {
 func holeQuellen(wurzel string, k Katalog, pakete map[string]Paket) (fehler int) {
 	hole := func(art string, liste []Eintrag) {
 		for _, e := range liste {
-			for _, d := range append(append([]Datei{}, e.Downloads...), e.Patches...) {
+			for i, d := range slices.Concat(e.FuerBesitzer, e.Downloads, e.Patches) {
 				if d.Quelle == "" || d.Datei == "" {
 					continue
 				}
+				besitzer := i < len(e.FuerBesitzer)
+				var ohne auslassen
+				if besitzer {
+					ohne = fuerBesitzer(d)
+				}
 				von := filepath.Join(wurzel, filepath.FromSlash(d.Quelle))
 				nach := filepath.Join(wurzel, art, e.ID, ordnerInfo, "dateien", d.Datei)
+				if besitzer {
+					nach = filepath.Join(wurzel, ordnerBesitzer, e.ID, d.Datei)
+				}
 				key := "quelle:" + art + "/" + e.ID + "/" + d.Datei
 				st, err := os.Stat(von)
 				if err != nil {
@@ -206,15 +236,18 @@ func holeQuellen(wurzel string, k Katalog, pakete map[string]Paket) (fehler int)
 				}
 				stand := fmt.Sprintf("%d|%d", st.Size(), st.ModTime().Unix())
 				if st.IsDir() {
-					stand, _, err = fingerabdruck(von)
+					stand, _, err = fingerabdruck(von, ohne)
 				}
 				if _, e := os.Stat(nach); err == nil && e == nil && pakete[key].Stand == stand {
 					continue
 				}
 				if err == nil {
 					fmt.Printf("  hole %s\n", d.Quelle)
+					if besitzer {
+						zeigeAusgelassen(von, ohne)
+					}
 					if st.IsDir() {
-						_, err = packe(von, nach, filepath.Base(von))
+						_, err = packe(von, nach, filepath.Base(von), ohne)
 					} else {
 						err = kopiere(von, nach)
 					}
@@ -231,6 +264,20 @@ func holeQuellen(wurzel string, k Katalog, pakete map[string]Paket) (fehler int)
 	hole(ordnerSpiele, k.Spiele)
 	hole(ordnerUtilities, k.Utilities)
 	return
+}
+
+func zeigeAusgelassen(ordner string, ohne auslassen) {
+	filepath.WalkDir(ordner, func(p string, d fs.DirEntry, err error) error {
+		rel, _ := filepath.Rel(ordner, p)
+		if err != nil || rel == "." || !ohne(rel) {
+			return nil
+		}
+		fmt.Printf("    lasse weg: %s\n", rel)
+		if d.IsDir() {
+			return filepath.SkipDir
+		}
+		return nil
+	})
 }
 
 func laden(wurzel string) error {

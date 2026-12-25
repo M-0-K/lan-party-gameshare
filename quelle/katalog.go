@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -27,6 +28,8 @@ type Datei struct {
 	Hinweis  string   `json:"hinweis,omitempty"`
 	Version  string   `json:"version,omitempty"`
 	Schritte []string `json:"schritte,omitempty"`
+	// Ohne nennt Dateien oder Ordner, die nicht ins Paket sollen, zum Beispiel "*.jpg".
+	Ohne []string `json:"ohne,omitempty"`
 	// vom Programm gesetzt
 	Pfad  string `json:"pfad,omitempty"`
 	Bytes int64  `json:"bytes,omitempty"`
@@ -43,22 +46,25 @@ type Spieler struct {
 }
 
 type Eintrag struct {
-	Name         string    `json:"name"`
-	Kurz         string    `json:"kurz"`
-	Beschreibung string    `json:"beschreibung,omitempty"`
-	Genre        []string  `json:"genre,omitempty"`
-	Modus        []string  `json:"modus,omitempty"`
-	Spieler      *Spieler  `json:"spieler,omitempty"`
-	Runde        string    `json:"runde,omitempty"`
-	Jahr         int       `json:"jahr,omitempty"`
-	Bezug        string    `json:"bezug"`
-	Plattform    string    `json:"plattform,omitempty"`
-	Installation string    `json:"installation,omitempty"`
-	Status       string    `json:"status,omitempty"`
-	Packen       bool      `json:"packen,omitempty"`
-	GroesseMB    int64     `json:"groesse_mb,omitempty"`
-	Shop         []Link    `json:"shop,omitempty"`
-	Downloads    []Datei   `json:"downloads,omitempty"`
+	Name         string   `json:"name"`
+	Kurz         string   `json:"kurz"`
+	Beschreibung string   `json:"beschreibung,omitempty"`
+	Genre        []string `json:"genre,omitempty"`
+	Modus        []string `json:"modus,omitempty"`
+	Spieler      *Spieler `json:"spieler,omitempty"`
+	Runde        string   `json:"runde,omitempty"`
+	Jahr         int      `json:"jahr,omitempty"`
+	Bezug        string   `json:"bezug"`
+	Plattform    string   `json:"plattform,omitempty"`
+	Installation string   `json:"installation,omitempty"`
+	Status       string   `json:"status,omitempty"`
+	Packen       bool     `json:"packen,omitempty"`
+	GroesseMB    int64    `json:"groesse_mb,omitempty"`
+	Shop         []Link   `json:"shop,omitempty"`
+	Downloads    []Datei  `json:"downloads,omitempty"`
+	// FuerBesitzer gibt es nur am LAN-Server und erst, wenn der Gast bestätigt,
+	// dass er das Spiel gekauft hat. Nie auf dem Stick oder online.
+	FuerBesitzer []Datei   `json:"fuer_besitzer,omitempty"`
 	Zuhause      []string  `json:"zuhause,omitempty"`
 	Einrichtung  []string  `json:"einrichtung,omitempty"`
 	Patches      []Datei   `json:"patches,omitempty"`
@@ -92,6 +98,7 @@ const (
 	ordnerInfo      = "_info"
 	ordnerDownloads = "Downloads"
 	ordnerDaten     = "_Daten"
+	ordnerBesitzer  = "Besitzer"
 )
 
 func webPfad(teile ...string) string {
@@ -143,7 +150,10 @@ func leseInfo(pfad string) (Eintrag, error) {
 			return e, errors.New(`"quelle" unter "downloads" geht nur bei "bezug": "gratis"`)
 		}
 	}
-	for _, d := range append(append([]Datei{}, e.Downloads...), e.Patches...) {
+	if e.Bezug != "kauf" && len(e.FuerBesitzer) > 0 {
+		return e, errors.New(`"fuer_besitzer" geht nur bei "bezug": "kauf"`)
+	}
+	for _, d := range slices.Concat(e.Downloads, e.Patches, e.FuerBesitzer) {
 		if d.Quelle != "" && !quelleErlaubt(d.Quelle) {
 			return e, fmt.Errorf(`"quelle" %q muss unter Setups/, Spiele/ oder _Werkzeuge/ liegen`, d.Quelle)
 		}
@@ -161,7 +171,7 @@ func quelleErlaubt(q string) bool {
 	return rest != "" && (oben == "Setups" || oben == ordnerSpiele || oben == "_Werkzeuge")
 }
 
-func pruefeDateien(liste []Datei, art, id, info string) (warn []string) {
+func pruefeDateien(liste []Datei, id, ordner, web string) (warn []string) {
 	for i := range liste {
 		d := &liste[i]
 		d.Pfad, d.Bytes = "", 0
@@ -173,12 +183,12 @@ func pruefeDateien(liste []Datei, art, id, info string) (warn []string) {
 			d.Datei = ""
 			continue
 		}
-		st, err := os.Stat(filepath.Join(info, "dateien", d.Datei))
+		st, err := os.Stat(filepath.Join(ordner, d.Datei))
 		if err != nil || !st.Mode().IsRegular() {
 			warn = append(warn, fmt.Sprintf("%s: Datei fehlt noch: %s", id, d.Datei))
 			continue
 		}
-		d.Pfad, d.Bytes = webPfad(art, id, ordnerInfo, "dateien", d.Datei), st.Size()
+		d.Pfad, d.Bytes = web+"/"+webPfad(d.Datei), st.Size()
 	}
 	return
 }
@@ -230,8 +240,10 @@ func leseOrdner(wurzel, art string, pakete map[string]Paket) (liste []Eintrag, w
 		if e.Cover == "" && len(e.Bilder) > 0 {
 			e.Cover = e.Bilder[0]
 		}
-		warn = append(warn, pruefeDateien(e.Downloads, art, id, info)...)
-		warn = append(warn, pruefeDateien(e.Patches, art, id, info)...)
+		dateien, web := filepath.Join(info, "dateien"), webPfad(art, id, ordnerInfo, "dateien")
+		warn = append(warn, pruefeDateien(e.Downloads, id, dateien, web)...)
+		warn = append(warn, pruefeDateien(e.Patches, id, dateien, web)...)
+		warn = append(warn, pruefeDateien(e.FuerBesitzer, id, filepath.Join(wurzel, ordnerBesitzer, id), webPfad(ordnerBesitzer, id))...)
 		if e.Packen {
 			zip := id + ".zip"
 			p, gebaut := pakete[art+"/"+id]

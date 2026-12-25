@@ -120,6 +120,17 @@
     return `<div class="datei"><div class="name">${esc(d.titel)}</div>${info ? `<small>${info}</small>` : ''}${link}</div>`;
   }
 
+  // Kaufspiele: nur am LAN-Server und erst nach Bestätigung
+  function besitz(e) {
+    const l = e.fuer_besitzer || [];
+    if (!l.length) return '';
+    if (VORAB || !stand) return '<p>Wer es besitzt, bekommt die Installationsdateien auf der Party vom LAN-Server.</p>';
+    if (!stand.besitz.includes(e.id)) {
+      return `<p>Ich habe ${esc(e.name)} selbst gekauft und nutze meinen eigenen Key oder Account.</p><button class="knopf haupt" data-besitz="${esc(e.id)}">Ja, bestätigen</button>`;
+    }
+    return l.map((d, i) => datei(d, i === 0)).join('') + `<button class="knopf" data-besitz="${esc(e.id)}">Bestätigung zurücknehmen</button>`;
+  }
+
   // ---------- Spielseite ----------
   function seiteSpiel(id) {
     const e = K.spiele.find(s => s.id === id);
@@ -129,7 +140,7 @@
       ['Installation', INSTALL[e.installation] || e.installation], ['Kosten', e.bezug === 'gratis' ? 'Gratis' : e.bezug === 'unklar' ? 'Noch nicht geklärt' : 'Eigene Kopie nötig' + (e.plattform ? ' (' + e.plattform + ')' : '')], ['Stand', STATUS[e.status] || e.status]]
       .filter(x => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
     const braucht = (e.braucht || []).map(b => K.utilities.find(u => u.id === b)).filter(Boolean);
-    const kauf = e.bezug === 'kauf' ? `<p>Dieses Spiel muss jeder selbst besitzen, deshalb gibt es hier keinen Download.</p>${(e.shop || []).filter(l => web(l.url)).map(l => `<a class="knopf" href="${web(l.url)}" target="_blank" rel="noopener">${esc(l.titel)}</a>`).join(' ')}` : '';
+    const kauf = e.bezug === 'kauf' ? `<p>Dieses Spiel muss jeder selbst gekauft haben.</p><div id="besitz">${besitz(e)}</div>${(e.shop || []).filter(l => web(l.url)).map(l => `<a class="knopf" href="${web(l.url)}" target="_blank" rel="noopener">${esc(l.titel)}</a>`).join(' ')}` : '';
     const dl = (e.downloads || []).map((d, i) => datei(d, i === 0)).join('');
     const text = (e.beschreibung || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
     inhalt.innerHTML = `<a class="zurueck" href="#/">Alle Spiele</a>
@@ -191,6 +202,7 @@
   }
   function uebernehme(neu) {
     const erstes = !stand, anders = JSON.stringify(neu) !== JSON.stringify(stand);
+    const besitzNeu = stand && JSON.stringify(neu.besitz) !== JSON.stringify(stand.besitz);
     stand = neu;
     if (erstes) { $('[data-tab=abstimmung]').hidden = false; zeige(true); return; }
     if (!anders) return;
@@ -198,7 +210,11 @@
       const a = document.activeElement, f = a && a.dataset && a.dataset.stimme;
       seiteAbstimmung();
       if (f) { const b = [...document.querySelectorAll('[data-stimme]')].find(x => x.dataset.stimme === f); if (b) b.focus(); }
-    } else zahlen();
+    } else {
+      const b = $('#besitz'), e = b && K.spiele.find(s => location.hash === '#/spiel/' + encodeURIComponent(s.id));
+      if (besitzNeu && e) { b.innerHTML = besitz(e); const x = $('a,button', b); if (x) x.focus(); }
+      zahlen();
+    }
   }
   async function hole() {
     if (document.hidden) return;
@@ -209,6 +225,7 @@
     if (!b || !stand) return;
     if (b.dataset.like) sende('like', { id: b.dataset.like, an: !stand.meineLikes.includes(b.dataset.like) });
     else if (b.dataset.stimme) sende('stimme', { id: b.dataset.stimme, an: !stand.meineStimmen.includes(b.dataset.stimme) });
+    else if (b.dataset.besitz) sende('besitz', { id: b.dataset.besitz, an: !stand.besitz.includes(b.dataset.besitz) });
     else if (b.id === 'runde') {
       if (stand.admin) { if (confirm('Runde beenden? Der Gewinner steht dann fest und alle Stimmen werden zurückgesetzt.')) sende('runde', {}); }
       else { const pin = prompt('Admin-PIN, um die Runde zu beenden:'); if (pin) sende('runde', { pin }); }

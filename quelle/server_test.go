@@ -1,6 +1,7 @@
 package main
 
 import (
+	"archive/zip"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -159,6 +160,66 @@ func TestQuelle(t *testing.T) {
 		case "Raus", "Hoch", "Kopie":
 			t.Error(e.ID, "hätte abgelehnt werden müssen")
 		}
+	}
+}
+
+func TestBesitzer(t *testing.T) {
+	w := aufbau(t)
+	for _, f := range []string{"setup.exe", "data/keyboard.cfg", "CD-Key.txt", "key.jpg", "Crack/x.exe", "roc.w3k", "bild.jpg", "data/bild.jpg"} {
+		lege(t, w, "Setups/K/"+f, "x")
+	}
+	lege(t, w, "Spiele/Kauf/_info/info.json", `{"name":"K","bezug":"kauf","fuer_besitzer":[{"titel":"K","datei":"K.zip","quelle":"Setups/K","ohne":["*.jpg"]}]}`)
+	lege(t, w, "Spiele/G/_info/info.json", `{"name":"G","bezug":"gratis","fuer_besitzer":[{"titel":"K","datei":"K.zip"}]}`)
+	if err := bauen(w); err != nil {
+		t.Fatal(err)
+	}
+	z, err := zip.OpenReader(filepath.Join(w, "Besitzer/Kauf/K.zip"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer z.Close()
+	var n []string
+	for _, f := range z.File {
+		n = append(n, f.Name)
+	}
+	if strings.Join(n, " ") != "K/data/bild.jpg K/data/keyboard.cfg K/setup.exe" {
+		t.Error(n)
+	}
+	s, _ := neuerServer(w)
+	s.neuEinlesen(false)
+	if s.spiele["G"] {
+		t.Error("gratis mit fuer_besitzer angenommen")
+	}
+	h := s.handler()
+	ruf := func(m, p, ip, body string) int {
+		q := httptest.NewRequest(m, p, strings.NewReader(body))
+		q.Header.Set("Content-Type", "application/json")
+		q.RemoteAddr = ip + ":1"
+		q.AddCookie(&http.Cookie{Name: "lanparty", Value: strings.Repeat("a", 32)})
+		r := httptest.NewRecorder()
+		h.ServeHTTP(r, q)
+		return r.Code
+	}
+	lan, p := "192.168.178.5", "/Besitzer/Kauf/K.zip"
+	pruefe := func(was string, ist, soll int) {
+		if ist != soll {
+			t.Errorf("%s: %d statt %d", was, ist, soll)
+		}
+	}
+	pruefe("ohne Bestätigung", ruf("GET", p, lan, ""), 403)
+	pruefe("gratis bestätigen", ruf("POST", "/api/besitz", lan, `{"id":"A","an":true}`), 404)
+	pruefe("bestätigen", ruf("POST", "/api/besitz", lan, `{"id":"Kauf","an":true}`), 200)
+	pruefe("mit Bestätigung", ruf("GET", p, lan, ""), 200)
+	pruefe("aus dem Internet", ruf("GET", p, "8.8.8.8", ""), 403)
+	pruefe("Ausbruch", ruf("GET", "/Besitzer/Kauf/..%2f..%2feinstellungen.json", lan, ""), 404)
+	ruf("POST", "/api/besitz", lan, `{"id":"Kauf","an":false}`)
+	pruefe("zurückgenommen", ruf("GET", p, lan, ""), 403)
+	ziel := t.TempDir()
+	if err := stick(w, ziel); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(ziel, "LANPARTY/Besitzer")); err == nil {
+		t.Error("Kaufspiel auf dem Stick")
 	}
 }
 

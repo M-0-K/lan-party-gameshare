@@ -29,6 +29,7 @@ type Stand struct {
 	Likes   map[string][]string `json:"likes"`   // Spiel -> Browser
 	Stimmen map[string][]string `json:"stimmen"` // Browser -> Spiele
 	Verlauf []Runde             `json:"verlauf"`
+	Besitz  map[string][]string `json:"besitz"` // Spiel -> Browser, die den Kauf bestätigt haben
 }
 
 type Server struct {
@@ -37,6 +38,7 @@ type Server struct {
 	mu     sync.Mutex
 	stand  Stand
 	spiele map[string]bool
+	kauf   map[string]bool
 }
 
 // erlaubt entscheidet, was öffentlich ist: Website, Bilder, angebotene Dateien, ZIPs.
@@ -74,6 +76,35 @@ func (s *Server) datei(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	s.sende(w, r, p, lokal)
+}
+
+// besitzer gibt Kaufspiele nur im lokalen Netz und nur nach Bestätigung heraus.
+func (s *Server) besitzer(w http.ResponseWriter, r *http.Request) {
+	p := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
+	t := strings.Split(p, "/")
+	lokal, err := filepath.Localize(p)
+	if err != nil || len(t) != 3 || t[0] != ordnerBesitzer || strings.HasPrefix(t[2], ".") || strings.HasSuffix(t[2], ".neu") {
+		http.NotFound(w, r)
+		return
+	}
+	h, _, _ := net.SplitHostPort(r.RemoteAddr)
+	if ip := net.ParseIP(h); ip == nil || !ip.IsPrivate() && !ip.IsLoopback() && !ip.IsLinkLocalUnicast() {
+		http.Error(w, "Nur im lokalen Netz.", http.StatusForbidden)
+		return
+	}
+	wer := s.wer(w, r)
+	s.mu.Lock()
+	ok := s.kauf[t[1]] && slices.Contains(s.stand.Besitz[t[1]], wer)
+	s.mu.Unlock()
+	if !ok {
+		http.Error(w, "Bitte erst auf der Spielseite bestätigen, dass du das Spiel gekauft hast.", http.StatusForbidden)
+		return
+	}
+	s.sende(w, r, p, lokal)
+}
+
+func (s *Server) sende(w http.ResponseWriter, r *http.Request, p, lokal string) {
 	f, err := os.Open(filepath.Join(s.wurzel, lokal))
 	if err != nil {
 		http.NotFound(w, r)
@@ -87,7 +118,7 @@ func (s *Server) datei(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Cache-Control", "no-cache")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
-	if strings.HasPrefix(p, ordnerDownloads+"/") || strings.Contains(p, "/dateien/") {
+	if strings.HasPrefix(p, ordnerDownloads+"/") || strings.HasPrefix(p, ordnerBesitzer+"/") || strings.Contains(p, "/dateien/") {
 		w.Header().Set("Content-Disposition", "attachment")
 		w.Header().Set("Content-Type", "application/octet-stream")
 	}
@@ -137,10 +168,17 @@ func (s *Server) antwort(w http.ResponseWriter, r *http.Request, wer string) {
 			stimmen[sp]++
 		}
 	}
+	besitz := []string{}
+	for sp, l := range s.stand.Besitz {
+		if slices.Contains(l, wer) {
+			besitz = append(besitz, sp)
+		}
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	json.NewEncoder(w).Encode(map[string]any{
-		"likes": likes, "meineLikes": meine,
+		"besitz": besitz,
+		"likes":  likes, "meineLikes": meine,
 		"stimmen": stimmen, "meineStimmen": append([]string{}, s.stand.Stimmen[wer]...),
 		"waehler": len(s.stand.Stimmen), "proPerson": s.ein.Stimmen,
 		"verlauf": append([]Runde{}, s.stand.Verlauf...),
@@ -190,13 +228,15 @@ func (s *Server) api(w http.ResponseWriter, r *http.Request) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if (was == "like" || was == "stimme") && !s.spiele[ein.ID] {
+	if (was == "like" || was == "stimme") && !s.spiele[ein.ID] || was == "besitz" && !s.kauf[ein.ID] {
 		http.Error(w, "Dieses Spiel gibt es nicht mehr.", http.StatusNotFound)
 		return
 	}
 	switch was {
 	case "like":
 		s.stand.Likes[ein.ID] = setze(s.stand.Likes[ein.ID], wer, ein.An)
+	case "besitz":
+		s.stand.Besitz[ein.ID] = setze(s.stand.Besitz[ein.ID], wer, ein.An)
 	case "stimme":
 		neu := setze(s.stand.Stimmen[wer], ein.ID, ein.An)
 		if len(neu) > s.ein.Stimmen {
@@ -251,13 +291,14 @@ func (s *Server) neuEinlesen(zeigen bool) {
 	if err := schreibeKatalog(s.wurzel, k); err != nil {
 		fmt.Println("  !", err)
 	}
-	m := map[string]bool{}
+	m, kauf := map[string]bool{}, map[string]bool{}
 	for _, e := range k.Spiele {
 		m[e.ID] = true
+		kauf[e.ID] = e.Bezug == "kauf"
 	}
 	s.mu.Lock()
 	neu := len(m) != len(s.spiele)
-	s.spiele = m
+	s.spiele, s.kauf = m, kauf
 	s.mu.Unlock()
 	if zeigen {
 		zeigeWarnungen(warn)
@@ -276,6 +317,9 @@ func neuerServer(wurzel string) (*Server, error) {
 	if s.stand.Likes == nil {
 		s.stand.Likes = map[string][]string{}
 	}
+	if s.stand.Besitz == nil {
+		s.stand.Besitz = map[string][]string{}
+	}
 	if s.stand.Stimmen == nil {
 		s.stand.Stimmen = map[string][]string{}
 	}
@@ -285,6 +329,7 @@ func neuerServer(wurzel string) (*Server, error) {
 func (s *Server) handler() http.Handler {
 	m := http.NewServeMux()
 	m.HandleFunc("/api/", s.api)
+	m.HandleFunc("/"+ordnerBesitzer+"/", s.besitzer)
 	m.HandleFunc("/", s.datei)
 	return m
 }

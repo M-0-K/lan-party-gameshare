@@ -37,6 +37,9 @@ Wichtige Felder:
 - `bezug`: `gratis`, `kauf` oder `unklar` (Lizenz noch nicht geklärt). Nur Gratis-Spiele werden gepackt und angeboten.
 - `packen`: `true` baut aus dem Spielordner eine ZIP.
 - `installation`: `keine`, `setup` oder `steam`
+- `fuer_besitzer`: Installationsdateien für Kaufspiele. Gibt es nur am LAN-Server und erst, wenn der Gast
+  bestätigt, dass er das Spiel gekauft hat. Nie auf dem Stick, online oder im Repo. Dateien mit Keys oder
+  Cracks im Namen lässt das Programm weg, weitere Ausnahmen stehen in `ohne`.
 - `status`: `getestet` (Partie mit mehreren PCs), `server` (LAN-Server antwortet), `startet` oder `ungetestet`
 - `downloads`, `patches`: `datei` liegt in `_info\dateien\`. Mit `url` lädt das Programm sie selbst,
   mit `quelle` holt es sie aus der Sammlung, zum Beispiel `Setups/Spiel/Patches`. Ordner werden gepackt.
